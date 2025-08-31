@@ -1,0 +1,29 @@
+import 'package:flutter_mvvm/ui/feature/auth/login/login_state.dart';
+import 'package:flutter_mvvm/ui/feature/event/detail/event_detail_state.dart';
+
+import '../../../../config/core/base_cubit.dart';
+
+class EventDetailViewModel extends BaseCubit<EventDetailState> {
+  EventDetailViewModel() {}
+
+  EventDetailState uiState =
+      EventDetailState(isCollapse: false, selectedTab: 0);
+
+  Future<void> setIsCollapse(bool isCollapse) async {
+    try {
+      uiState = uiState.copyWith(isCollapse: isCollapse);
+      emitSuccess(uiState);
+    } catch (error) {
+      emitError(error.toString());
+    }
+  }
+
+  Future<void> setSelectedTab(int index) async {
+    try {
+      uiState = uiState.copyWith(selectedTab: index);
+      emitSuccess(uiState);
+    } catch (error) {
+      emitError(error.toString());
+    }
+  }
+}

@@ -30,15 +30,17 @@ class BottomNavigationHome extends StatelessWidget {
                   offset: Offset(0, 4))
             ]),
         child: Row(
-          mainAxisAlignment: MainAxisAlignment.spaceBetween,
           children: items.asMap().entries.map((entry) {
             int index = entry.key;
             HomeNavigationItem value = entry.value;
-            return InkWell(
-              onTap: (){
-                onTap(index);
-              },
-                child: bottomItem(context, value, currentIndex == index));
+            return Expanded(
+              flex: 1,
+              child: InkWell(
+                onTap: (){
+                  onTap(index);
+                },
+                  child: bottomItem(context, value, currentIndex == index)),
+            );
           }).toList(),
         ),
       ),
@@ -49,7 +51,7 @@ class BottomNavigationHome extends StatelessWidget {
       BuildContext context, HomeNavigationItem item, bool isActive) {
     final Color color = isActive ? Colors.white : MyColors.grey.withAlpha(150);
     return Padding(
-      padding: const EdgeInsets.all(8),
+      padding: EdgeInsets.all(8),
       child: AnimatedContainer(
         duration: Duration(milliseconds: 200),
         decoration: BoxDecoration(
@@ -59,6 +61,7 @@ class BottomNavigationHome extends StatelessWidget {
         child: Padding(
           padding: EdgeInsets.symmetric(horizontal: 8.0, vertical: 8),
           child: Row(
+            mainAxisAlignment: MainAxisAlignment.center,
             children: [
               SvgPicture.asset(
                 item.icon,
@@ -68,11 +71,13 @@ class BottomNavigationHome extends StatelessWidget {
                 SizedBox(
                   width: 8,
                 ),
-                Text(
-                  item.label!,
-                  style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                      fontWeight: isActive ? FontWeight.bold : FontWeight.normal,
-                      color: color),
+                Flexible(
+                  flex: 1,
+                  child: Text(
+                    item.label!,
+                    style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+                        color: color),
+                  ),
                 ),
                 SizedBox(
                   width: 8,

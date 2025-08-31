@@ -1,10 +1,10 @@
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_mvvm/domain/models/event/event.dart';
-import 'package:flutter_mvvm/ui/feature/event/component/event_card_horizontal.dart';
 import 'package:flutter_mvvm/utils/helper/date.dart';
 
-import '../../../generated/assets.dart';
+import '../../../../generated/assets.dart';
+import 'component/event_card_horizontal.dart';
 import 'component/event_card_vertical.dart';
 
 class EventScreen extends StatelessWidget {

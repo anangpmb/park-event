@@ -2,6 +2,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_mvvm/data/repositories/user/user_repository.dart';
 import 'package:flutter_mvvm/data/repositories/user/user_repository_remote.dart';
 import 'package:flutter_mvvm/ui/feature/auth/login/login_view_model.dart';
+import 'package:flutter_mvvm/ui/feature/event/detail/event_detail_view_model.dart';
 import 'package:flutter_mvvm/ui/feature/home/home_view_model.dart';
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:provider/provider.dart';
@@ -40,6 +41,9 @@ List<SingleChildWidget> get blocProvider {
     ),
     BlocProvider<LoginViewModel>(
       create: (context) => LoginViewModel(),
+    ),
+    BlocProvider<EventDetailViewModel>(
+      create: (context) => EventDetailViewModel(),
     ),
   ];
 }

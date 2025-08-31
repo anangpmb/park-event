@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:flutter_mvvm/ui/feature/event/event_screen.dart';
+import 'package:flutter_mvvm/ui/feature/event/list/event_screen.dart';
 import 'package:flutter_mvvm/ui/feature/home/component/bottom_navigation_home.dart';
 import 'package:flutter_mvvm/ui/feature/home/home_state.dart';
 

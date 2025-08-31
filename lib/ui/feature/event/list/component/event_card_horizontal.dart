@@ -1,8 +1,7 @@
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
-
-import '../../../../domain/models/event/event.dart';
-import '../../../../utils/helper/date.dart';
+import 'package:flutter_mvvm/domain/models/event/event.dart';
+import 'package:flutter_mvvm/utils/helper/date.dart';
 
 class EventCardHorizontal extends StatelessWidget {
   final Event event;
