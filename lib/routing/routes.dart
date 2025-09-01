@@ -8,7 +8,10 @@ abstract final class Routes {
   static const register = '/register';
   static const otp = '/otp';
 
-  // static const booking = '/$bookingRelative';
-  // static const bookingRelative = 'booking';
-  // static String bookingWithId(int id) => '$booking/$id';
+  static const eventDetail = '/event/:id';
+  static const ticketEvent = '/event/ticket/:id';
+
+// static const booking = '/$bookingRelative';
+// static const bookingRelative = 'booking';
+// static String bookingWithId(int id) => '$booking/$id';
 }

@@ -1,10 +1,16 @@
-import 'package:flutter_mvvm/ui/feature/auth/login/login_state.dart';
 import 'package:flutter_mvvm/ui/feature/event/detail/event_detail_state.dart';
 
 import '../../../../config/core/base_cubit.dart';
 
 class EventDetailViewModel extends BaseCubit<EventDetailState> {
-  EventDetailViewModel() {}
+  EventDetailViewModel() {
+    load();
+  }
+
+  void load() {
+    setIsCollapse(false);
+    setSelectedTab(0);
+  }
 
   EventDetailState uiState =
       EventDetailState(isCollapse: false, selectedTab: 0);

@@ -1,7 +1,9 @@
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_mvvm/domain/models/event/event.dart';
+import 'package:flutter_mvvm/routing/routes.dart';
 import 'package:flutter_mvvm/utils/helper/date.dart';
+import 'package:go_router/go_router.dart';
 
 import '../../../../generated/assets.dart';
 import 'component/event_card_horizontal.dart';
@@ -125,7 +127,7 @@ class EventScreen extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Padding(
-                  padding: const EdgeInsets.only(left : 16, top : 16),
+                  padding: const EdgeInsets.only(left: 16, top: 16),
                   child: Text(
                     "Event Akan Datang",
                     style: Theme.of(context)
@@ -147,15 +149,15 @@ class EventScreen extends StatelessWidget {
                       return EventCardHorizontal(
                         event: event,
                         onClick: () {
-                          _showTicketDialog(context, event);
+                          context.push(
+                              Routes.eventDetail.replaceAll(":id", event.id));
                         },
                       );
                     },
                   ),
                 ),
-
                 Padding(
-                  padding: const EdgeInsets.only(left : 16, top : 16),
+                  padding: const EdgeInsets.only(left: 16, top: 16),
                   child: Text(
                     "Event Lainnya",
                     style: Theme.of(context)
@@ -176,7 +178,9 @@ class EventScreen extends StatelessWidget {
                       return EventCardVertical(
                         event: event,
                         onClick: () {
-                          _showTicketDialog(context, event);
+                          // _showTicketDialog(context, event);
+                          context.push(
+                              Routes.eventDetail.replaceAll(":id", event.id));
                         },
                       );
                     },
