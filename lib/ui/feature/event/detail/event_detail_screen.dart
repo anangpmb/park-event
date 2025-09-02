@@ -39,7 +39,7 @@ class EventDetailScreen extends StatelessWidget {
                     floating: false,
                     pinned: true,
                     elevation: 0,
-                    backgroundColor: Theme.of(context).primaryColor,
+                    backgroundColor: Theme.of(context).colorScheme.primary,
                     flexibleSpace: FlexibleSpaceBar(
                       background:
                           _buildHeader(context),
@@ -122,7 +122,7 @@ class EventDetailScreen extends StatelessWidget {
       BuildContext context, int selectedTab, Function(int) onTap) {
     return Container(
       decoration: BoxDecoration(
-        color: Theme.of(context).primaryColor,
+        color: Theme.of(context).colorScheme.primary,
       ),
       padding: EdgeInsets.all(25),
       child: Column(
@@ -173,7 +173,7 @@ class EventDetailScreen extends StatelessWidget {
         child: Text(
           title,
           style: TextStyle(
-            color: isActive ? Theme.of(context).primaryColor : Colors.white,
+            color: isActive ? Theme.of(context).colorScheme.primary : Colors.white,
             fontWeight: FontWeight.w500,
           ),
         ),
@@ -273,7 +273,7 @@ class EventDetailScreen extends StatelessWidget {
                 'Beli Tiket',
                 style: TextStyle(
                     fontWeight: FontWeight.w500,
-                    color: Theme.of(context).primaryColor),
+                    color: Theme.of(context).colorScheme.primary),
               ),
             ),
           ],
@@ -285,7 +285,7 @@ class EventDetailScreen extends StatelessWidget {
   Widget _buildEventDetail(BuildContext context) {
     return Container(
       decoration: BoxDecoration(
-        color: Theme.of(context).primaryColor,
+        color: Theme.of(context).colorScheme.primary,
         borderRadius: BorderRadius.only(
           topLeft: Radius.circular(30),
           topRight: Radius.circular(30),

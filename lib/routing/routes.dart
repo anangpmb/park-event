@@ -9,7 +9,11 @@ abstract final class Routes {
   static const otp = '/otp';
 
   static const eventDetail = '/event/:id';
-  static const ticketEvent = '/event/ticket/:id';
+  static const ticketEvent = '/ticket/event/:id';
+  static const ticketPark = '/ticket/park/:id';
+  static const ticketParkBuy = '/ticket/park/:id/buy';
+  static const paymentSummary = '/payment/summary/:id';
+  static const paymentInvoice = '/payment/invoice/:id';
 
 // static const booking = '/$bookingRelative';
 // static const bookingRelative = 'booking';

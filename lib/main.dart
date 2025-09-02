@@ -20,13 +20,24 @@ class MyApp extends StatelessWidget {
     return MaterialApp.router(
       title: 'Tickety',
       theme: ThemeData(
+
         colorScheme: ColorScheme.fromSeed(
+          primary: MyColors.primary,
+            brightness: Brightness.light,
             seedColor: MyColors.primary,
             secondary: MyColors.primary_light,
-            tertiary: MyColors.accent),
+            tertiary: MyColors.accent,
+            surface: Colors.white),
         useMaterial3: true,
       ),
-      darkTheme: ThemeData(),
+      darkTheme: ThemeData(
+          colorScheme: ColorScheme.fromSeed(
+              primary: MyColors.primary,
+              brightness: Brightness.dark,
+              seedColor: MyColors.primary,
+              secondary: MyColors.primary_light,
+              tertiary: MyColors.accent,
+              surface: MyColors.background_dark)),
       routerConfig: router(),
     );
   }

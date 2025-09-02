@@ -1,0 +1,102 @@
+import 'package:flutter/cupertino.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter_mvvm/generated/assets.dart';
+import 'package:flutter_mvvm/routing/routes.dart';
+import 'package:flutter_mvvm/utils/res/colors.dart';
+import 'package:flutter_svg/svg.dart';
+import 'package:go_router/go_router.dart';
+
+class TicketParkScreen extends StatelessWidget {
+  const TicketParkScreen({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppBar(
+        leading: GestureDetector(
+            onTap: () {
+              context.pop();
+            },
+            child: Icon(Icons.arrow_back)),
+      ),
+      body: SafeArea(
+          minimum: EdgeInsets.all(24),
+          child: Container(
+            decoration: BoxDecoration(
+                borderRadius: BorderRadius.circular(24),
+                border: Border.all(color: MyColors.outline_park)),
+            child: Padding(
+              padding: EdgeInsets.all(16),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  Center(
+                    child: SvgPicture.asset(
+                      Assets.imgStateParking,
+                      height: 180,
+                      width: 208,
+                      fit: BoxFit.contain,
+                    ),
+                  ),
+                  SizedBox(height: 16,),
+                  Text("Tiket Parkir Kendaraan", style: Theme.of(context).textTheme.bodyLarge?.copyWith(
+                    fontWeight: FontWeight.bold
+                  ),),
+                  SizedBox(height: 16,),
+                  Text("Apakah Anda ingin memesan tiket parkir untuk kendaraan anda nanti?", style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+                    color: MyColors.text_info
+                  ),),
+                  SizedBox(height: 16,),
+                  Row(
+                    children: [
+                      Expanded(
+                        flex: 1,
+                        child: ElevatedButton(
+                          onPressed: () async {
+                            context.push(Routes.ticketParkBuy);
+                          },
+                          style: ElevatedButton.styleFrom(
+                            backgroundColor: MyColors.button_park_positive.withAlpha(200),
+                            foregroundColor: Colors.white,
+                            shape: RoundedRectangleBorder(
+                              borderRadius: BorderRadius.circular(12),
+                            ),
+                          ),
+                          child: Text(
+                            'Iya',
+                            style:
+                            TextStyle(fontSize: 16, fontWeight: FontWeight.w600),
+                          ),
+                        ),
+                      ),
+                      SizedBox(width: 16,),
+                      Expanded(
+                        flex: 1,
+                        child: ElevatedButton(
+                          onPressed: () async {
+                            //todo detail invoice
+                          },
+                          style: ElevatedButton.styleFrom(
+                            backgroundColor: MyColors.button_park_negative,
+                            foregroundColor: MyColors.button_park_positive,
+                            shape: RoundedRectangleBorder(
+                              borderRadius: BorderRadius.circular(12),
+                            ),
+                          ),
+                          child: Text(
+                            'Tidak',
+                            style:
+                            TextStyle(fontSize: 16, fontWeight: FontWeight.w600),
+                          ),
+                        ),
+                      ),
+                    ],
+                  )
+                ],
+              ),
+            ),
+          )),
+    );
+  }
+}

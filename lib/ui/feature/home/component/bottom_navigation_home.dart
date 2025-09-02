@@ -57,7 +57,7 @@ class BottomNavigationHome extends StatelessWidget {
         decoration: BoxDecoration(
             borderRadius: BorderRadius.circular(100),
             color:
-                isActive ? Theme.of(context).primaryColor : Colors.transparent),
+                isActive ? Theme.of(context).colorScheme.primary : Colors.transparent),
         child: Padding(
           padding: EdgeInsets.symmetric(horizontal: 8.0, vertical: 8),
           child: Row(

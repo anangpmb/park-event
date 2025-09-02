@@ -8,7 +8,11 @@ import 'package:flutter_mvvm/ui/feature/auth/login/login_screen.dart';
 import 'package:flutter_mvvm/ui/feature/auth/otp/otp_screen.dart';
 import 'package:flutter_mvvm/ui/feature/auth/register/register_screen.dart';
 import 'package:flutter_mvvm/ui/feature/event/detail/event_detail_screen.dart';
+import 'package:flutter_mvvm/ui/feature/payment/invoice/payment_invoice_screen.dart';
+import 'package:flutter_mvvm/ui/feature/payment/summary/payment_summary_screen.dart';
 import 'package:flutter_mvvm/ui/feature/ticket/event/ticket_event_screen.dart';
+import 'package:flutter_mvvm/ui/feature/ticket/park/buy/ticket_park_buy_screen.dart';
+import 'package:flutter_mvvm/ui/feature/ticket/park/confirmation/ticket_park_screen.dart';
 import 'package:go_router/go_router.dart';
 import 'package:provider/provider.dart';
 
@@ -44,11 +48,40 @@ GoRouter router() => GoRouter(
           builder: (context, state) {
             return const HomeScreen();
           },
-        ), GoRoute(
+        ),
+        GoRoute(
           path: Routes.ticketEvent,
           redirect: _redirect,
           builder: (context, state) {
             return const TicketEventScreen();
+          },
+        ),
+        GoRoute(
+          path: Routes.ticketPark,
+          redirect: _redirect,
+          builder: (context, state) {
+            return const TicketParkScreen();
+          },
+        ),
+        GoRoute(
+          path: Routes.ticketParkBuy,
+          redirect: _redirect,
+          builder: (context, state) {
+            return const TicketParkBuyScreen();
+          },
+        ),
+        GoRoute(
+          path: Routes.paymentSummary,
+          redirect: _redirect,
+          builder: (context, state) {
+            return PaymentSummaryScreen(isParkir: true);
+          },
+        ),
+        GoRoute(
+          path: Routes.paymentInvoice,
+          redirect: _redirect,
+          builder: (context, state) {
+            return PaymentInvoiceScreen(isParkir: true);
           },
         ),
         GoRoute(

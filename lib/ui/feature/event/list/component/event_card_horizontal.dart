@@ -1,7 +1,9 @@
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_mvvm/domain/models/event/event.dart';
+import 'package:flutter_mvvm/generated/assets.dart';
 import 'package:flutter_mvvm/utils/helper/date.dart';
+import 'package:flutter_svg/svg.dart';
 
 class EventCardHorizontal extends StatelessWidget {
   final Event event;
@@ -12,22 +14,30 @@ class EventCardHorizontal extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final isDark = Theme.of(context).brightness == Brightness.dark;
+  
     return Padding(
       padding: const EdgeInsets.symmetric(horizontal: 8.0),
       child: SizedBox(
         width: 250,
         child: InkWell(
           onTap: onClick,
-          child: Card(
-            clipBehavior: Clip.antiAlias,
+          child: Container(
+            decoration: BoxDecoration(
+              borderRadius: BorderRadius.circular(20),
+              border: Border.all(color: isDark ? Theme.of(context).colorScheme.primary : Colors.grey.withAlpha(50), width: 1)
+            ),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Image.network(
-                  event.imageUrl,
-                  height: 120,
-                  width: double.infinity,
-                  fit: BoxFit.cover,
+                ClipRRect(
+                  borderRadius: BorderRadius.only(topLeft: Radius.circular(20), topRight: Radius.circular(20)),
+                  child: Image.network(
+                    event.imageUrl,
+                    height: 120,
+                    width: double.infinity,
+                    fit: BoxFit.cover,
+                  ),
                 ),
                 Padding(
                   padding: EdgeInsets.all(16),
@@ -44,19 +54,17 @@ class EventCardHorizontal extends StatelessWidget {
                       Text(
                         event.title,
                         style: Theme.of(context).textTheme.bodyLarge?.copyWith(
-                            color: Theme.of(context).primaryColor,
+                            color: isDark ? Colors.white : Theme.of(context).colorScheme.primary,
                             fontWeight: FontWeight.w500),
                       ),
                       SizedBox(height: 8),
                       Row(
                         children: [
-                          Icon(Icons.location_on_outlined,
-                              size: 16, color: Colors.grey[600]),
+                          SvgPicture.asset(Assets.iconLocation, width: 16,),
                           SizedBox(width: 4),
                           Expanded(
                             child: Text(
                               event.venue,
-                              style: TextStyle(color: Colors.grey[600]),
                             ),
                           ),
                         ],

@@ -2,12 +2,19 @@
 class Assets {
   Assets._();
 
+  static const String iconChevronRight = 'assets/icon/chevron_right.svg';
+  static const String iconEmail = 'assets/icon/email.svg';
   static const String iconGoogle = 'assets/icon/google.svg';
   static const String iconHome = 'assets/icon/home.svg';
   static const String iconLocation = 'assets/icon/location.svg';
+  static const String iconPassword = 'assets/icon/password.svg';
+  static const String iconPerson = 'assets/icon/person.svg';
   static const String iconProfile = 'assets/icon/profile.svg';
-  static const String imgHomeBanner = 'assets/img/home_banner.png';
+  static const String imgBannerCloud = 'assets/img/banner_cloud.svg';
+  static const String imgHomeBanner = 'assets/img/home_banner.svg';
+  static const String imgHomeBannerBg = 'assets/img/home_banner_bg.png';
   static const String imgHomeOrnamentMusic = 'assets/img/home_ornament_music.png';
+  static const String imgStateParking = 'assets/img/state_parking.svg';
   static const String imgStateSinging = 'assets/img/state_singing.svg';
 
 }

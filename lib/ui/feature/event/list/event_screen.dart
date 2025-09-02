@@ -3,6 +3,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter_mvvm/domain/models/event/event.dart';
 import 'package:flutter_mvvm/routing/routes.dart';
 import 'package:flutter_mvvm/utils/helper/date.dart';
+import 'package:flutter_mvvm/utils/res/colors.dart';
+import 'package:flutter_svg/flutter_svg.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../../../generated/assets.dart';
@@ -15,6 +17,7 @@ class EventScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final events = Event.Events;
+    final isDark = Theme.of(context).brightness == Brightness.dark;
 
     return Scaffold(
       body: CustomScrollView(
@@ -26,7 +29,7 @@ class EventScreen extends StatelessWidget {
             expandedHeight: 260,
             collapsedHeight: kToolbarHeight,
             // optional
-            backgroundColor: Theme.of(context).primaryColor,
+            backgroundColor: Theme.of(context).colorScheme.primary,
             // Common toolbar bits:
             // Add bottom widgets (eg. TabBar / search):
             bottom: PreferredSize(
@@ -67,22 +70,35 @@ class EventScreen extends StatelessWidget {
                     // Background (can add parallax)
 
                     Container(
-                      color: Theme.of(context).primaryColor,
+                      color: isDark ? Theme.of(context).colorScheme.primary : MyColors.banner_background_light,
                     ),
 
                     Positioned(
                       bottom: 0,
                       top: 0,
                       right: 0,
-                      child: Image.asset(
+                      child: SvgPicture.asset(
                         width: 200,
-                        Assets.imgHomeOrnamentMusic,
+                        Assets.imgHomeBanner,
                         fit: BoxFit.contain,
-                        color: Theme.of(context)
+                        colorFilter: ColorFilter.mode(Theme.of(context)
                             .colorScheme
                             .secondary
-                            .withAlpha(150),
-                        colorBlendMode: BlendMode.srcIn,
+                            .withAlpha(255), BlendMode.srcIn),
+                      ),
+                    ),
+
+                    Positioned(
+                      bottom: 0,
+                      left: 0,
+                      child: SvgPicture.asset(
+                        width: 40,
+                        Assets.imgBannerCloud,
+                        fit: BoxFit.contain,
+                        colorFilter: ColorFilter.mode( isDark ? Theme.of(context)
+                            .colorScheme
+                            .secondary
+                            .withAlpha(255) : MyColors.orange, BlendMode.srcIn),
                       ),
                     ),
 
@@ -98,7 +114,7 @@ class EventScreen extends StatelessWidget {
                                 .textTheme
                                 .headlineSmall
                                 ?.copyWith(
-                                    color: Colors.white,
+                                    color: isDark ? Colors.white : MyColors.title_dark,
                                     fontWeight: FontWeight.bold),
                           ),
                           SizedBox(
@@ -110,7 +126,7 @@ class EventScreen extends StatelessWidget {
                                 .textTheme
                                 .bodyMedium
                                 ?.copyWith(
-                                    color: Colors.white,
+                                    color: isDark ? Colors.white : MyColors.title_dark.withAlpha(200),
                                     fontWeight: FontWeight.w400),
                           )
                         ],
@@ -228,7 +244,7 @@ class EventScreen extends StatelessWidget {
                 );
               },
               style: ElevatedButton.styleFrom(
-                backgroundColor: Theme.of(context).primaryColor,
+                backgroundColor: Theme.of(context).colorScheme.primary,
                 foregroundColor: Colors.white,
               ),
               child: Text('Beli'),

@@ -74,7 +74,7 @@ class LoginScreen extends StatelessWidget {
                 TextField(
                   controller: _emailController,
                   decoration: InputDecoration(
-                    prefixIcon: Icon(Icons.email_outlined),
+                    prefixIcon: SvgPicture.asset(Assets.iconEmail, width: 24, height: 24, fit: BoxFit.scaleDown,),
                     labelText: 'Email',
                     border: OutlineInputBorder(
                       borderRadius: BorderRadius.circular(12),
@@ -86,12 +86,12 @@ class LoginScreen extends StatelessWidget {
                   controller: _passwordController,
                   obscureText: state.data.obsecurePassword,
                   decoration: InputDecoration(
-                    prefixIcon: Icon(Icons.lock_outlined),
+                    prefixIcon: SvgPicture.asset(Assets.iconPassword, width: 24, height: 24, fit: BoxFit.scaleDown,),
                     labelText: 'Password',
                     suffixIcon: IconButton(
                       icon: Icon(successState.data.obsecurePassword
-                          ? Icons.visibility
-                          : Icons.visibility_off),
+                          ? Icons.visibility_outlined
+                          : Icons.visibility_off_outlined),
                       onPressed: () {
                         viewModel
                             .setObsecure(!successState.data.obsecurePassword);
