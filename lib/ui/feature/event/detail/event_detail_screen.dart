@@ -3,10 +3,12 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_mvvm/config/core/base_state.dart';
 import 'package:flutter_mvvm/domain/models/event/event.dart';
+import 'package:flutter_mvvm/domain/models/ticket/ticket.dart';
 import 'package:flutter_mvvm/routing/routes.dart';
 import 'package:flutter_mvvm/ui/feature/event/detail/event_detail_state.dart';
 import 'package:flutter_mvvm/ui/feature/event/detail/event_detail_view_model.dart';
 import 'package:flutter_mvvm/utils/helper/date.dart';
+import 'package:flutter_mvvm/utils/helper/ext_int.dart';
 import 'package:go_router/go_router.dart';
 
 class EventDetailScreen extends StatelessWidget {
@@ -31,18 +33,20 @@ class EventDetailScreen extends StatelessWidget {
                 slivers: [
                   SliverAppBar(
                     leading: InkWell(
-                      onTap: (){
-                        context.pop();
-                      },
-                        child: Icon(Icons.arrow_back, color: Colors.white,)),
+                        onTap: () {
+                          context.pop();
+                        },
+                        child: Icon(
+                          Icons.arrow_back,
+                          color: Colors.white,
+                        )),
                     expandedHeight: 550,
                     floating: false,
                     pinned: true,
                     elevation: 0,
                     backgroundColor: Theme.of(context).colorScheme.primary,
                     flexibleSpace: FlexibleSpaceBar(
-                      background:
-                          _buildHeader(context),
+                      background: _buildHeader(context),
                     ),
                     collapsedHeight: 60,
                   ),
@@ -173,7 +177,8 @@ class EventDetailScreen extends StatelessWidget {
         child: Text(
           title,
           style: TextStyle(
-            color: isActive ? Theme.of(context).colorScheme.primary : Colors.white,
+            color:
+                isActive ? Theme.of(context).colorScheme.primary : Colors.white,
             fontWeight: FontWeight.w500,
           ),
         ),
@@ -201,19 +206,20 @@ class EventDetailScreen extends StatelessWidget {
   }
 
   Widget _buildTicketTab(BuildContext context) {
+    final tickets = Ticket.tickets;
     return ListView.builder(
       physics: NeverScrollableScrollPhysics(),
       shrinkWrap: true,
-      itemCount: 7,
+      itemCount: tickets.length,
       itemBuilder: (context, index) {
         return _buildTicketType(
-            context, 'Tiket • VIP', 'Rp350.000', 'Per Orang');
+            context, tickets[index]);
       },
     );
   }
 
   Widget _buildTicketType(
-      BuildContext context, String type, String price, String per) {
+      BuildContext context, Ticket ticket) {
     return Padding(
       padding: const EdgeInsets.symmetric(vertical: 8.0),
       child: Container(
@@ -231,7 +237,7 @@ class EventDetailScreen extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
-                  type,
+                  ticket.category,
                   style: TextStyle(
                     color: Colors.white,
                     fontSize: 18,
@@ -240,7 +246,7 @@ class EventDetailScreen extends StatelessWidget {
                 ),
                 SizedBox(height: 5),
                 Text(
-                  price,
+                  ticket.price.toRupiah(),
                   style: TextStyle(
                     color: Colors.white,
                     fontSize: 20,
@@ -248,7 +254,7 @@ class EventDetailScreen extends StatelessWidget {
                   ),
                 ),
                 Text(
-                  per,
+                  "Per Orang",
                   style: TextStyle(
                     color: Colors.white.withOpacity(0.8),
                     fontSize: 12,
@@ -259,7 +265,7 @@ class EventDetailScreen extends StatelessWidget {
             ElevatedButton(
               onPressed: () {
                 // Handle ticket purchase
-                context.push(Routes.ticketEvent);
+                context.push(Routes.ticketEvent.replaceAll(":id", ticket.id.toString()), extra: event);
               },
               style: ElevatedButton.styleFrom(
                 backgroundColor: Colors.white,
@@ -292,7 +298,7 @@ class EventDetailScreen extends StatelessWidget {
         ),
       ),
       child: Padding(
-        padding: const EdgeInsets.only(left: 16, right : 16,  top: 24),
+        padding: const EdgeInsets.only(left: 16, right: 16, top: 24),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [

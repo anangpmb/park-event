@@ -3,7 +3,7 @@ import 'package:flutter_mvvm/ui/feature/event/detail/event_detail_state.dart';
 import '../../../../config/core/base_cubit.dart';
 
 class EventDetailViewModel extends BaseCubit<EventDetailState> {
-  EventDetailViewModel() {
+  EventDetailViewModel()  {
     load();
   }
 

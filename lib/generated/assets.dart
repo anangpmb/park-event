@@ -2,6 +2,7 @@
 class Assets {
   Assets._();
 
+  static const String animateSuccess = 'assets/animate/success.json';
   static const String iconChevronRight = 'assets/icon/chevron_right.svg';
   static const String iconEmail = 'assets/icon/email.svg';
   static const String iconGoogle = 'assets/icon/google.svg';

@@ -46,7 +46,7 @@ class RegisterScreen extends StatelessWidget {
               TextField(
                 controller: _nameController,
                 decoration: InputDecoration(
-                  prefixIcon: Icon(Icons.person_2_outlined),
+                  prefixIcon: SvgPicture.asset(Assets.iconPerson, width: 24, fit: BoxFit.scaleDown),
                   labelText: 'Nama lengkap',
                   border: OutlineInputBorder(
                     borderRadius: BorderRadius.circular(12),
@@ -57,7 +57,7 @@ class RegisterScreen extends StatelessWidget {
               TextField(
                 controller: _emailController,
                 decoration: InputDecoration(
-                  prefixIcon: Icon(Icons.email_outlined),
+                  prefixIcon: SvgPicture.asset(Assets.iconEmail, width: 24, fit: BoxFit.scaleDown),
                   labelText: 'Email',
                   border: OutlineInputBorder(
                     borderRadius: BorderRadius.circular(12),
@@ -69,7 +69,7 @@ class RegisterScreen extends StatelessWidget {
                 controller: _passwordController,
                 obscureText: true,
                 decoration: InputDecoration(
-                  prefixIcon: Icon(Icons.lock_outlined),
+                  prefixIcon: SvgPicture.asset(Assets.iconPassword, width: 24, fit: BoxFit.scaleDown),
                   labelText: 'Password',
                   border: OutlineInputBorder(
                     borderRadius: BorderRadius.circular(12),

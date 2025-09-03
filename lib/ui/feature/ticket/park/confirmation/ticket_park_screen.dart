@@ -1,5 +1,7 @@
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_mvvm/domain/models/event/event.dart';
+import 'package:flutter_mvvm/domain/models/ticket/ticket.dart';
 import 'package:flutter_mvvm/generated/assets.dart';
 import 'package:flutter_mvvm/routing/routes.dart';
 import 'package:flutter_mvvm/utils/res/colors.dart';
@@ -7,7 +9,10 @@ import 'package:flutter_svg/svg.dart';
 import 'package:go_router/go_router.dart';
 
 class TicketParkScreen extends StatelessWidget {
-  const TicketParkScreen({super.key});
+  final Event event;
+  final Ticket ticket;
+
+  TicketParkScreen({super.key, required this.event, required this.ticket});
 
   @override
   Widget build(BuildContext context) {
@@ -39,25 +44,40 @@ class TicketParkScreen extends StatelessWidget {
                       fit: BoxFit.contain,
                     ),
                   ),
-                  SizedBox(height: 16,),
-                  Text("Tiket Parkir Kendaraan", style: Theme.of(context).textTheme.bodyLarge?.copyWith(
-                    fontWeight: FontWeight.bold
-                  ),),
-                  SizedBox(height: 16,),
-                  Text("Apakah Anda ingin memesan tiket parkir untuk kendaraan anda nanti?", style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                    color: MyColors.text_info
-                  ),),
-                  SizedBox(height: 16,),
+                  SizedBox(
+                    height: 16,
+                  ),
+                  Text(
+                    "Tiket Parkir Kendaraan",
+                    style: Theme.of(context)
+                        .textTheme
+                        .bodyLarge
+                        ?.copyWith(fontWeight: FontWeight.bold),
+                  ),
+                  SizedBox(
+                    height: 16,
+                  ),
+                  Text(
+                    "Apakah Anda ingin memesan tiket parkir untuk kendaraan anda nanti?",
+                    style: Theme.of(context)
+                        .textTheme
+                        .bodyMedium
+                        ?.copyWith(color: MyColors.text_info),
+                  ),
+                  SizedBox(
+                    height: 16,
+                  ),
                   Row(
                     children: [
                       Expanded(
                         flex: 1,
                         child: ElevatedButton(
                           onPressed: () async {
-                            context.push(Routes.ticketParkBuy);
+                            context.push(Routes.ticketParkBuy.replaceAll(":id", ticket.id.toString()), extra: event);
                           },
                           style: ElevatedButton.styleFrom(
-                            backgroundColor: MyColors.button_park_positive.withAlpha(200),
+                            backgroundColor:
+                                MyColors.button_park_positive.withAlpha(200),
                             foregroundColor: Colors.white,
                             shape: RoundedRectangleBorder(
                               borderRadius: BorderRadius.circular(12),
@@ -65,17 +85,24 @@ class TicketParkScreen extends StatelessWidget {
                           ),
                           child: Text(
                             'Iya',
-                            style:
-                            TextStyle(fontSize: 16, fontWeight: FontWeight.w600),
+                            style: TextStyle(
+                                fontSize: 16, fontWeight: FontWeight.w600),
                           ),
                         ),
                       ),
-                      SizedBox(width: 16,),
+                      SizedBox(
+                        width: 16,
+                      ),
                       Expanded(
                         flex: 1,
                         child: ElevatedButton(
                           onPressed: () async {
-                            //todo detail invoice
+                            Ticket existingTicket = ticket;
+                            existingTicket = ticket.copyWith(isParking: false);
+                            context.push(
+                              Routes.paymentSummary.replaceAll(":id", ticket.id.toString()),
+                              extra: existingTicket,
+                            );
                           },
                           style: ElevatedButton.styleFrom(
                             backgroundColor: MyColors.button_park_negative,
@@ -86,8 +113,8 @@ class TicketParkScreen extends StatelessWidget {
                           ),
                           child: Text(
                             'Tidak',
-                            style:
-                            TextStyle(fontSize: 16, fontWeight: FontWeight.w600),
+                            style: TextStyle(
+                                fontSize: 16, fontWeight: FontWeight.w600),
                           ),
                         ),
                       ),
