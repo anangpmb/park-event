@@ -23,4 +23,5 @@ class MyColors {
   static Color button_park_positive = red_dark;
   static Color button_park_negative = yellow;
   static Color text_info = grey;
+  static Color text_dark = background_dark;
 }

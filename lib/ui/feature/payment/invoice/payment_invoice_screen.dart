@@ -123,13 +123,13 @@ class PaymentInvoiceScreen extends StatelessWidget {
                                 ?.copyWith(fontWeight: FontWeight.bold),
                           ),
                           SizedBox(height: 8),
-                          TextLabel(
+                          TextLabelDark(
                             label: "Tiket ${ticket.category}",
                             value: ticket.price.toRupiah(),
                           ),
-                          TextLabel(label: "Jumlah", value: "1 Tiket"),
-                          TextLabel(label: "Tanggal", value: "14 Sep 2025"),
-                          TextLabel(label: "Tempat", value: event.venue),
+                          TextLabelDark(label: "Jumlah", value: "1 Tiket"),
+                          TextLabelDark(label: "Tanggal", value: "14 Sep 2025"),
+                          TextLabelDark(label: "Tempat", value: event.venue),
                           if (ticket.isParking == true) ...[
                             SizedBox(height: 8),
                             Text(
@@ -138,9 +138,9 @@ class PaymentInvoiceScreen extends StatelessWidget {
                                   ?.copyWith(fontWeight: FontWeight.bold),
                             ),
                             SizedBox(height: 8),
-                            TextLabel(label: "Harga", value: "Rp10.000"),
-                            TextLabel(label: "Tanggal", value: "14 Sep 2025"),
-                            TextLabel(label: "Tempat", value: event.venue),
+                            TextLabelDark(label: "Harga", value: "Rp10.000"),
+                            TextLabelDark(label: "Tanggal", value: "14 Sep 2025"),
+                            TextLabelDark(label: "Tempat", value: event.venue),
                           ],
                           SizedBox(height: 16),
                           DottedLine(
@@ -154,7 +154,7 @@ class PaymentInvoiceScreen extends StatelessWidget {
                             dashGapLength: 6.0,
                           ),
                           SizedBox(height: 8),
-                          TextLabel(label: "ID Transaksi", value: "182JD73KL"),
+                          TextLabelDark(label: "ID Transaksi", value: "182JD73KL"),
                           SizedBox(height: 8),
                           DottedLine(
                             direction: Axis.horizontal,
@@ -172,7 +172,6 @@ class PaymentInvoiceScreen extends StatelessWidget {
                             style: Theme.of(context).textTheme.bodyMedium
                                 ?.copyWith(
                                   fontWeight: FontWeight.w500,
-                                  color: MyColors.title_dark,
                                 ),
                           ),
                           SizedBox(height: 8),
@@ -181,7 +180,6 @@ class PaymentInvoiceScreen extends StatelessWidget {
                             style: Theme.of(context).textTheme.bodyLarge
                                 ?.copyWith(
                                   fontWeight: FontWeight.bold,
-                                  color: MyColors.title_dark,
                                 ),
                           ),
                         ],

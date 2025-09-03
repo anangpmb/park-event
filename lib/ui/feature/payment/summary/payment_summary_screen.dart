@@ -25,6 +25,8 @@ class PaymentSummaryScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final isDark = Theme.of(context).brightness == Brightness.dark;
+
     final parkingFee = ticket.isParking == true ? 10000 : 0;
     return Scaffold(
       body: Stack(
@@ -84,7 +86,9 @@ class PaymentSummaryScreen extends StatelessWidget {
                 ),
                 Container(
                   decoration: BoxDecoration(
-                    color: Colors.white.withAlpha(150),
+                    color: isDark
+                        ? MyColors.background_dark.withAlpha(155)
+                        : Colors.white.withAlpha(100),
                     borderRadius: BorderRadius.circular(24),
                     border: Border.all(color: MyColors.outline_park),
                   ),
@@ -106,13 +110,13 @@ class PaymentSummaryScreen extends StatelessWidget {
                               ?.copyWith(fontWeight: FontWeight.bold),
                         ),
                         SizedBox(height: 8),
-                        TextLabel(
+                        TextLabelDark(
                           label: "Tiket ${ticket.category}",
                           value: ticket.price.toRupiah(),
                         ),
-                        TextLabel(label: "Jumlah", value: "1 Tiket"),
-                        TextLabel(label: "Tanggal", value: "14 Sep 2025"),
-                        TextLabel(label: "Tempat", value: event.venue),
+                        TextLabelDark(label: "Jumlah", value: "1 Tiket"),
+                        TextLabelDark(label: "Tanggal", value: "14 Sep 2025"),
+                        TextLabelDark(label: "Tempat", value: event.venue),
                         if (ticket.isParking == true) ...[
                           SizedBox(height: 8),
                           Text(
@@ -121,9 +125,9 @@ class PaymentSummaryScreen extends StatelessWidget {
                                 ?.copyWith(fontWeight: FontWeight.bold),
                           ),
                           SizedBox(height: 8),
-                          TextLabel(label: "Harga", value: "Rp10.000"),
-                          TextLabel(label: "Tanggal", value: "14 Sep 2025"),
-                          TextLabel(
+                          TextLabelDark(label: "Harga", value: "Rp10.000"),
+                          TextLabelDark(label: "Tanggal", value: "14 Sep 2025"),
+                          TextLabelDark(
                             label: "Tempat",
                             value: "Sabuga ITB, Bandung",
                           ),
@@ -145,7 +149,6 @@ class PaymentSummaryScreen extends StatelessWidget {
                           style: Theme.of(context).textTheme.bodyMedium
                               ?.copyWith(
                                 fontWeight: FontWeight.w500,
-                                color: MyColors.title_dark,
                               ),
                         ),
                         SizedBox(height: 8),
@@ -154,7 +157,6 @@ class PaymentSummaryScreen extends StatelessWidget {
                           style: Theme.of(context).textTheme.bodyLarge
                               ?.copyWith(
                                 fontWeight: FontWeight.bold,
-                                color: MyColors.title_dark,
                               ),
                         ),
                         SizedBox(height: 16),
@@ -186,7 +188,7 @@ class PaymentSummaryScreen extends StatelessWidget {
                                 style: ElevatedButton.styleFrom(
                                   backgroundColor: MyColors.button_park_negative
                                       .withAlpha(200),
-                                  foregroundColor: Colors.white,
+                                  foregroundColor: isDark ? MyColors.text_dark : Colors.white,
                                   shape: RoundedRectangleBorder(
                                     borderRadius: BorderRadius.circular(12),
                                   ),
@@ -195,7 +197,7 @@ class PaymentSummaryScreen extends StatelessWidget {
                                   'Beli',
                                   style: TextStyle(
                                     fontSize: 16,
-                                    fontWeight: FontWeight.w600,
+                                    fontWeight: FontWeight.w600
                                   ),
                                 ),
                               ),
@@ -213,13 +215,11 @@ class PaymentSummaryScreen extends StatelessWidget {
             top: 40,
             left: 18,
             child: GestureDetector(
-                onTap: () {
-                  context.pop();
-                },
-                child: Icon(
-                  Icons.arrow_back,
-                  color: Colors.white,
-                )),
+              onTap: () {
+                context.pop();
+              },
+              child: Icon(Icons.arrow_back, color: Colors.white),
+            ),
           ),
         ],
       ),

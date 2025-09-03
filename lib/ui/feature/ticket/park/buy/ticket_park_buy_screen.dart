@@ -50,9 +50,9 @@ class TicketParkBuyScreen extends StatelessWidget {
                   ).textTheme.bodyLarge?.copyWith(fontWeight: FontWeight.bold),
                 ),
                 SizedBox(height: 16),
-                TextLabel(label: "Harga", value: "Rp10.000"),
-                TextLabel(label: "Tanggal", value: "14 Sep 2015"),
-                TextLabel(label: "Tempat", value: "Sabuga ITB, Bandung"),
+                TextLabelDark(label: "Harga", value: "Rp10.000"),
+                TextLabelDark(label: "Tanggal", value: "14 Sep 2015"),
+                TextLabelDark(label: "Tempat", value: "Sabuga ITB, Bandung"),
                 SizedBox(height: 16),
                 DottedLine(
                   direction: Axis.horizontal,

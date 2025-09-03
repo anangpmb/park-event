@@ -1,6 +1,7 @@
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_mvvm/routing/routes.dart';
+import 'package:flutter_mvvm/utils/res/colors.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:go_router/go_router.dart';
 
@@ -14,6 +15,7 @@ class RegisterScreen extends StatelessWidget {
     final _nameController = TextEditingController();
     final _emailController = TextEditingController();
     final _passwordController = TextEditingController();
+    final isDark = Theme.of(context).brightness == Brightness.dark;
 
     return Scaffold(
       appBar: AppBar(
@@ -46,7 +48,8 @@ class RegisterScreen extends StatelessWidget {
               TextField(
                 controller: _nameController,
                 decoration: InputDecoration(
-                  prefixIcon: SvgPicture.asset(Assets.iconPerson, width: 24, fit: BoxFit.scaleDown),
+                  prefixIcon: SvgPicture.asset(Assets.iconPerson, width: 24, fit: BoxFit.scaleDown,
+                    colorFilter: ColorFilter.mode(isDark ? Colors.white : MyColors.grey , BlendMode.srcIn)),
                   labelText: 'Nama lengkap',
                   border: OutlineInputBorder(
                     borderRadius: BorderRadius.circular(12),
@@ -57,7 +60,8 @@ class RegisterScreen extends StatelessWidget {
               TextField(
                 controller: _emailController,
                 decoration: InputDecoration(
-                  prefixIcon: SvgPicture.asset(Assets.iconEmail, width: 24, fit: BoxFit.scaleDown),
+                  prefixIcon: SvgPicture.asset(Assets.iconEmail, width: 24, fit: BoxFit.scaleDown,
+                      colorFilter: ColorFilter.mode(isDark ? Colors.white : MyColors.grey , BlendMode.srcIn)),
                   labelText: 'Email',
                   border: OutlineInputBorder(
                     borderRadius: BorderRadius.circular(12),
@@ -69,7 +73,8 @@ class RegisterScreen extends StatelessWidget {
                 controller: _passwordController,
                 obscureText: true,
                 decoration: InputDecoration(
-                  prefixIcon: SvgPicture.asset(Assets.iconPassword, width: 24, fit: BoxFit.scaleDown),
+                  prefixIcon: SvgPicture.asset(Assets.iconPassword, width: 24, fit: BoxFit.scaleDown,
+                      colorFilter: ColorFilter.mode(isDark ? Colors.white : MyColors.grey , BlendMode.srcIn)),
                   labelText: 'Password',
                   border: OutlineInputBorder(
                     borderRadius: BorderRadius.circular(12),
@@ -106,7 +111,9 @@ class RegisterScreen extends StatelessWidget {
                 child: OutlinedButton.icon(
                   onPressed: () {},
                   icon: SvgPicture.asset(Assets.iconGoogle),
-                  label: Text('Daftar dengan google'),
+                  label: Text('Daftar dengan google', style: TextStyle(
+                    color: isDark ? Colors.white : MyColors.bodyText
+                  ),),
                   style: OutlinedButton.styleFrom(
                     shape: RoundedRectangleBorder(
                       borderRadius: BorderRadius.circular(12),
@@ -128,7 +135,7 @@ class RegisterScreen extends StatelessWidget {
                         TextSpan(
                           text: 'Masuk',
                           style: TextStyle(
-                            color: Colors.teal,
+                            color: isDark ? Colors.white : Theme.of(context).colorScheme.primary,
                             fontWeight: FontWeight.bold,
                           ),
                         ),

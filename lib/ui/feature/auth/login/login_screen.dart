@@ -17,9 +17,14 @@ class LoginScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final isDark = Theme.of(context).brightness == Brightness.dark;
+
     final viewModel = context.read<LoginViewModel>();
     final session = context.read<SessionCubit>();
-    final primaryColor = Theme.of(context).colorScheme.primary;
+    final primaryColor = Theme
+        .of(context)
+        .colorScheme
+        .primary;
     final _emailController = TextEditingController();
     final _passwordController = TextEditingController();
 
@@ -39,7 +44,7 @@ class LoginScreen extends StatelessWidget {
         // ],
       ),
       body: SafeArea(child:
-          BlocBuilder<LoginViewModel, BaseState>(builder: (context, state) {
+      BlocBuilder<LoginViewModel, BaseState>(builder: (context, state) {
         final successState = state as BaseSuccess<LoginState>;
         return SingleChildScrollView(
           child: Padding(
@@ -50,7 +55,8 @@ class LoginScreen extends StatelessWidget {
                 SizedBox(height: 32),
                 Text(
                   'Selamat Datang!',
-                  style: Theme.of(context)
+                  style: Theme
+                      .of(context)
                       .textTheme
                       .headlineLarge
                       ?.copyWith(fontWeight: FontWeight.bold),
@@ -74,7 +80,10 @@ class LoginScreen extends StatelessWidget {
                 TextField(
                   controller: _emailController,
                   decoration: InputDecoration(
-                    prefixIcon: SvgPicture.asset(Assets.iconEmail, width: 24, height: 24, fit: BoxFit.scaleDown,),
+                    prefixIcon: SvgPicture.asset(Assets.iconEmail, width: 24,
+                      height: 24,
+                      fit: BoxFit.scaleDown,
+                      colorFilter: ColorFilter.mode(isDark ? Colors.white : MyColors.grey , BlendMode.srcIn),),
                     labelText: 'Email',
                     border: OutlineInputBorder(
                       borderRadius: BorderRadius.circular(12),
@@ -86,12 +95,19 @@ class LoginScreen extends StatelessWidget {
                   controller: _passwordController,
                   obscureText: state.data.obsecurePassword,
                   decoration: InputDecoration(
-                    prefixIcon: SvgPicture.asset(Assets.iconPassword, width: 24, height: 24, fit: BoxFit.scaleDown,),
+                    prefixIcon: SvgPicture.asset(Assets.iconPassword, width: 24,
+                      height: 24,
+                      fit: BoxFit.scaleDown,
+                      colorFilter: ColorFilter.mode(isDark ? Colors.white : MyColors.grey , BlendMode.srcIn)),
                     labelText: 'Password',
                     suffixIcon: IconButton(
-                      icon: Icon(successState.data.obsecurePassword
-                          ? Icons.visibility_outlined
-                          : Icons.visibility_off_outlined),
+                      icon: SvgPicture.asset(successState.data.obsecurePassword
+                          ? Assets.iconVisibilityOn
+                          : Assets.iconVisibilityOff, width: 24,
+                          fit: BoxFit.scaleDown,
+                        colorFilter: ColorFilter.mode(
+                            isDark ? Colors.white : MyColors.grey,
+                            BlendMode.srcIn),),
                       onPressed: () {
                         viewModel
                             .setObsecure(!successState.data.obsecurePassword);
@@ -121,7 +137,7 @@ class LoginScreen extends StatelessWidget {
                     child: Text(
                       'Masuk',
                       style:
-                          TextStyle(fontSize: 16, fontWeight: FontWeight.w600),
+                      TextStyle(fontSize: 16, fontWeight: FontWeight.w600),
                     ),
                   ),
                 ),
@@ -139,12 +155,13 @@ class LoginScreen extends StatelessWidget {
                     SizedBox(width: 8),
                     Center(
                         child: Text(
-                      'Atau masuk dengan',
-                      style: Theme.of(context)
-                          .textTheme
-                          .bodySmall
-                          ?.copyWith(color: MyColors.bodyText),
-                    )),
+                          'Atau masuk dengan',
+                          style: Theme
+                              .of(context)
+                              .textTheme
+                              .bodySmall
+                              ?.copyWith(color: MyColors.bodyText),
+                        )),
                     SizedBox(width: 8),
                     Expanded(
                       flex: 1,
@@ -165,7 +182,11 @@ class LoginScreen extends StatelessWidget {
                     icon: SvgPicture.asset(Assets.iconGoogle),
                     label: Text(
                       'Masuk dengan google',
-                      style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+                      style: Theme
+                          .of(context)
+                          .textTheme
+                          .bodyMedium
+                          ?.copyWith(
                           fontWeight: FontWeight.bold,
                           color: MyColors.bodyText),
                     ),
@@ -190,7 +211,7 @@ class LoginScreen extends StatelessWidget {
                             },
                           text: 'Daftar',
                           style: TextStyle(
-                            color: primaryColor,
+                            color: isDark ? Colors.white : primaryColor,
                             fontWeight: FontWeight.bold,
                           ),
                         ),

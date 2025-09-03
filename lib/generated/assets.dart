@@ -11,6 +11,8 @@ class Assets {
   static const String iconPassword = 'assets/icon/password.svg';
   static const String iconPerson = 'assets/icon/person.svg';
   static const String iconProfile = 'assets/icon/profile.svg';
+  static const String iconVisibilityOff = 'assets/icon/visibility_off.svg';
+  static const String iconVisibilityOn = 'assets/icon/visibility_on.svg';
   static const String imgBannerCloud = 'assets/img/banner_cloud.svg';
   static const String imgHomeBanner = 'assets/img/home_banner.svg';
   static const String imgHomeBannerBg = 'assets/img/home_banner_bg.png';

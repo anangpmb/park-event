@@ -153,7 +153,7 @@ class EventScreen extends StatelessWidget {
                   ),
                 ),
                 Container(
-                  height: 264,
+                  height: 294,
                   width: double.infinity,
                   child: ListView.builder(
                     shrinkWrap: true,

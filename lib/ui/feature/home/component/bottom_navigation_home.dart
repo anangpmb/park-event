@@ -15,6 +15,8 @@ class BottomNavigationHome extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final isDark = Theme.of(context).brightness == Brightness.dark;
+
     return Padding(
       padding: const EdgeInsets.all(16),
       child: Container(
@@ -24,7 +26,7 @@ class BottomNavigationHome extends StatelessWidget {
             border: Border.all(color: Colors.grey.withAlpha(100), width: 1),
             boxShadow: [
               BoxShadow(
-                  color: Colors.grey.withAlpha(100),
+                  color: isDark ? MyColors.primary_dark : Colors.grey.withAlpha(100),
                   blurRadius: 4,
                   spreadRadius: 4,
                   offset: Offset(0, 4))
