@@ -3,6 +3,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_mvvm/ui/feature/event/list/event_screen.dart';
 import 'package:flutter_mvvm/ui/feature/home/component/bottom_navigation_home.dart';
 import 'package:flutter_mvvm/ui/feature/home/home_state.dart';
+import 'package:flutter_mvvm/ui/feature/profile/menu/profile_menu_screen.dart';
 
 import '../../../config/core/base_state.dart';
 import '../../../routing/session_cubit.dart';
@@ -16,7 +17,7 @@ class HomeScreen extends StatelessWidget {
     final List<Widget> _screens = [
       EventScreen(),
       EventScreen(),
-      EventScreen(),
+      ProfileMenuScreen(),
     ];
 
     final viewModel = context.read<HomeViewModel>();

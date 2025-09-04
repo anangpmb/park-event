@@ -1,0 +1,51 @@
+import 'package:flutter/cupertino.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter_mvvm/domain/models/profile_menu.dart';
+import 'package:flutter_mvvm/domain/models/user/user.dart';
+import 'package:flutter_mvvm/generated/assets.dart';
+import 'package:flutter_mvvm/ui/feature/profile/menu/component/profile_header.dart';
+import 'package:flutter_mvvm/ui/feature/profile/menu/component/profile_menu_item.dart';
+import 'package:flutter_mvvm/utils/res/colors.dart';
+import 'package:flutter_mvvm/utils/widget/item_menu.dart';
+
+class ProfileMenuScreen extends StatelessWidget {
+  const ProfileMenuScreen({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    final menus = ProfileMenu.menus;
+    final user = User(id: 1, name: "John Doe", email: "john.doe@gmail.com");
+    return Scaffold(
+      body: Column(
+        children: [
+          ProfileHeader(user: user),
+          Padding(
+            padding: const EdgeInsets.all(16.0),
+            child: Container(
+              decoration: BoxDecoration(
+                borderRadius: BorderRadius.circular(20),
+                border: Border.all(color: MyColors.grey.withAlpha(50), width: 1)
+              ),
+              child: Column(
+                children: [
+                  ItemMenu(icon: Assets.iconEmail, title: "johndoe@example.com"),
+                  Divider(color: MyColors.grey.withAlpha(50), height: 1,
+                  indent: 16,
+                  endIndent: 16,),
+                  ItemMenu(icon: Assets.iconTelephone, title: "+62 8578934342")
+                ],
+              ),
+            ),
+          ),
+          ListView.builder(
+            shrinkWrap: true,
+            itemCount: menus.length,
+            itemBuilder: (context, index) {
+              return ProfileMenuItem(item: menus[index], onTap: (menu) {});
+            },
+          ),
+        ],
+      ),
+    );
+  }
+}
