@@ -5,6 +5,7 @@ import 'package:flutter/cupertino.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_mvvm/domain/models/event/event.dart';
 import 'package:flutter_mvvm/domain/models/ticket/ticket.dart';
+import 'package:flutter_mvvm/domain/models/user/user.dart';
 import 'package:flutter_mvvm/routing/routes.dart';
 import 'package:flutter_mvvm/routing/session_cubit.dart';
 import 'package:flutter_mvvm/ui/feature/auth/login/login_screen.dart';
@@ -14,6 +15,8 @@ import 'package:flutter_mvvm/ui/feature/event/detail/event_detail_screen.dart';
 import 'package:flutter_mvvm/ui/feature/payment/invoice/payment_invoice_screen.dart';
 import 'package:flutter_mvvm/ui/feature/payment/invoice/payment_invoice_view_model.dart';
 import 'package:flutter_mvvm/ui/feature/payment/summary/payment_summary_screen.dart';
+import 'package:flutter_mvvm/ui/feature/profile/edit/profile_edit_screen.dart';
+import 'package:flutter_mvvm/ui/feature/profile/ticket/list/my_ticket_list_screen.dart';
 import 'package:flutter_mvvm/ui/feature/ticket/event/ticket_event_screen.dart';
 import 'package:flutter_mvvm/ui/feature/ticket/park/buy/ticket_park_buy_screen.dart';
 import 'package:flutter_mvvm/ui/feature/ticket/park/confirmation/ticket_park_screen.dart';
@@ -138,6 +141,21 @@ GoRouter router() => GoRouter(
         } else {
           return HomeScreen();
         }
+      },
+    ),
+    GoRoute(
+      path: Routes.profileEdit,
+      redirect: _redirect,
+      builder: (context, state) {
+        final user = state.extra as User;
+        return ProfileEditScreen(user: user);
+      },
+    ),
+    GoRoute(
+      path: Routes.profileTicket,
+      redirect: _redirect,
+      builder: (context, state) {
+        return MyTicketListScreen();
       },
     ),
   ],

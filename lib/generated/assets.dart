@@ -3,6 +3,7 @@ class Assets {
   Assets._();
 
   static const String animateSuccess = 'assets/animate/success.json';
+  static const String iconCamera = 'assets/icon/camera.svg';
   static const String iconChevronRight = 'assets/icon/chevron_right.svg';
   static const String iconEmail = 'assets/icon/email.svg';
   static const String iconGender = 'assets/icon/gender.svg';
@@ -21,6 +22,7 @@ class Assets {
   static const String imgHomeBanner = 'assets/img/home_banner.svg';
   static const String imgHomeBannerBg = 'assets/img/home_banner_bg.png';
   static const String imgHomeOrnamentMusic = 'assets/img/home_ornament_music.png';
+  static const String imgPhotoProfile = 'assets/img/photo_profile.png';
   static const String imgStateParking = 'assets/img/state_parking.svg';
   static const String imgStateSinging = 'assets/img/state_singing.svg';
 

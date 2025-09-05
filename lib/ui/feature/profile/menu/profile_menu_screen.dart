@@ -3,10 +3,12 @@ import 'package:flutter/material.dart';
 import 'package:flutter_mvvm/domain/models/profile_menu.dart';
 import 'package:flutter_mvvm/domain/models/user/user.dart';
 import 'package:flutter_mvvm/generated/assets.dart';
+import 'package:flutter_mvvm/routing/routes.dart';
 import 'package:flutter_mvvm/ui/feature/profile/menu/component/profile_header.dart';
 import 'package:flutter_mvvm/ui/feature/profile/menu/component/profile_menu_item.dart';
 import 'package:flutter_mvvm/utils/res/colors.dart';
 import 'package:flutter_mvvm/utils/widget/item_menu.dart';
+import 'package:go_router/go_router.dart';
 
 class ProfileMenuScreen extends StatelessWidget {
   const ProfileMenuScreen({super.key});
@@ -14,13 +16,13 @@ class ProfileMenuScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final menus = ProfileMenu.menus;
-    final user = User(id: 1, name: "John Doe", email: "john.doe@gmail.com");
+    final user = User(id: 1, name: "John Doe", email: "john.doe@gmail.com", photo: Assets.imgPhotoProfile, phone: "+62 857374234", gender: "Laki-laki");
     return Scaffold(
       body: Column(
         children: [
           ProfileHeader(user: user),
           Padding(
-            padding: const EdgeInsets.all(16.0),
+            padding: const EdgeInsets.only(top: 32.0, left: 16, right: 16),
             child: Container(
               decoration: BoxDecoration(
                 borderRadius: BorderRadius.circular(20),
@@ -41,7 +43,13 @@ class ProfileMenuScreen extends StatelessWidget {
             shrinkWrap: true,
             itemCount: menus.length,
             itemBuilder: (context, index) {
-              return ProfileMenuItem(item: menus[index], onTap: (menu) {});
+              return ProfileMenuItem(item: menus[index], onTap: (menu) {
+                if (index == 0){
+                  context.push(Routes.profileEdit, extra: user);
+                }else if (index == 1){
+                  context.push(Routes.profileTicket);
+                }
+              });
             },
           ),
         ],

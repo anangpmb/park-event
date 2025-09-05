@@ -39,7 +39,7 @@ class ItemMenu extends StatelessWidget {
             Icons.arrow_forward_ios,
             color: isLogout
                 ? Color(0xFFFF6B6B)
-                : Colors.white.withOpacity(0.6),
+                : Colors.grey,
             size: 16,
           ),
         ],

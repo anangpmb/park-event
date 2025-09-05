@@ -15,6 +15,9 @@ abstract final class Routes {
   static const paymentSummary = '/payment/summary/:id';
   static const paymentInvoice = '/payment/invoice/:id';
 
+  static const profileEdit = '/profile/edit';
+  static const profileTicket = '/profile/ticket';
+
 // static const booking = '/$bookingRelative';
 // static const bookingRelative = 'booking';
 // static String bookingWithId(int id) => '$booking/$id';

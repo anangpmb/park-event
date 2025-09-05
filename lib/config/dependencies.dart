@@ -5,6 +5,7 @@ import 'package:flutter_mvvm/ui/feature/auth/login/login_view_model.dart';
 import 'package:flutter_mvvm/ui/feature/event/detail/event_detail_view_model.dart';
 import 'package:flutter_mvvm/ui/feature/home/home_view_model.dart';
 import 'package:flutter_mvvm/ui/feature/payment/invoice/payment_invoice_view_model.dart';
+import 'package:flutter_mvvm/ui/feature/profile/edit/profile_edit_view_model.dart';
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:provider/provider.dart';
 import 'package:provider/single_child_widget.dart';
@@ -17,16 +18,11 @@ import '../routing/session_cubit.dart';
 
 List<SingleChildWidget> get providersRemote {
   return [
+    Provider(create: (context) => ApiClient()),
+    Provider(create: (context) => const FlutterSecureStorage()),
     Provider(
-      create: (context) => ApiClient(),
-    ),
-    Provider(
-      create: (context) => const FlutterSecureStorage(),
-    ),
-    Provider(
-      create: (context) => UserRepositoryRemote(
-        apiClient: context.read(),
-      ) as UserRepository,
+      create: (context) =>
+          UserRepositoryRemote(apiClient: context.read()) as UserRepository,
     ),
   ];
 }
@@ -40,13 +36,15 @@ List<SingleChildWidget> get blocProvider {
       create: (context) =>
           HomeViewModel(userRepository: context.read<UserRepository>()),
     ),
-    BlocProvider<LoginViewModel>(
-      create: (context) => LoginViewModel(),
-    ),
+    BlocProvider<LoginViewModel>(create: (context) => LoginViewModel()),
     BlocProvider<EventDetailViewModel>(
       create: (context) => EventDetailViewModel(),
-    ), BlocProvider<PaymentInvoiceViewModel>(
+    ),
+    BlocProvider<PaymentInvoiceViewModel>(
       create: (context) => PaymentInvoiceViewModel(),
+    ),
+    BlocProvider<ProfileEditViewModel>(
+      create: (context) => ProfileEditViewModel(),
     ),
   ];
 }

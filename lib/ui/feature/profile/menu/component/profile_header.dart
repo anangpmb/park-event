@@ -64,7 +64,7 @@ class ProfileHeader extends StatelessWidget {
             child: Row(
               crossAxisAlignment: CrossAxisAlignment.center,
               children: [
-                _buildAvatar(),
+                _buildAvatar(user),
                 SizedBox(width: 16,),
                 Expanded(child: _buildUserInfo(user)),
               ],
@@ -75,13 +75,14 @@ class ProfileHeader extends StatelessWidget {
     );
   }
 
-  Widget _buildAvatar() {
+  Widget _buildAvatar(User user) {
     return Container(
       width: 80,
       height: 80,
       decoration: BoxDecoration(
         shape: BoxShape.circle,
         color: Color(0xFFFF91A4),
+        border: Border.all(color: MyColors.grey, width: 3)
       ),
       child: ClipRRect(
         borderRadius: BorderRadius.circular(40),
@@ -89,7 +90,7 @@ class ProfileHeader extends StatelessWidget {
           decoration: BoxDecoration(
 
           ),
-          child: Center(child: SvgPicture.asset(Assets.iconProfile)),
+          child: Center(child: Image.asset(user.photo!)),
         ),
       ),
     );
