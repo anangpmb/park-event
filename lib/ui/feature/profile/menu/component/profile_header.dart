@@ -16,7 +16,7 @@ class ProfileHeader extends StatelessWidget {
 
     return Container(
       decoration: BoxDecoration(
-        color: MyColors.banner_background_light,
+        color: isDark ? MyColors.primary : MyColors.banner_background_light,
         borderRadius: BorderRadius.only(
           bottomLeft: Radius.circular(30),
           bottomRight: Radius.circular(30),

@@ -1,7 +1,9 @@
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_mvvm/domain/models/event/event.dart';
 import 'package:flutter_mvvm/routing/routes.dart';
+import 'package:flutter_mvvm/routing/session_cubit.dart';
 import 'package:flutter_mvvm/utils/helper/date.dart';
 import 'package:flutter_mvvm/utils/res/colors.dart';
 import 'package:flutter_svg/flutter_svg.dart';
@@ -18,7 +20,7 @@ class EventScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     final events = Event.Events;
     final isDark = Theme.of(context).brightness == Brightness.dark;
-
+    final session = context.read<SessionCubit>();
     return Scaffold(
       body: CustomScrollView(
         slivers: [
@@ -109,7 +111,7 @@ class EventScreen extends StatelessWidget {
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
                           Text(
-                            "Halo, John Doe!",
+                            "Halo, John Doe! (${session.state ?? ""})",
                             style: Theme.of(context)
                                 .textTheme
                                 .headlineSmall

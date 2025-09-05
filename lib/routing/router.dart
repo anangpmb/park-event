@@ -16,6 +16,7 @@ import 'package:flutter_mvvm/ui/feature/payment/invoice/payment_invoice_screen.d
 import 'package:flutter_mvvm/ui/feature/payment/invoice/payment_invoice_view_model.dart';
 import 'package:flutter_mvvm/ui/feature/payment/summary/payment_summary_screen.dart';
 import 'package:flutter_mvvm/ui/feature/profile/edit/profile_edit_screen.dart';
+import 'package:flutter_mvvm/ui/feature/profile/ticket/detail/my_ticket_detail_screen.dart';
 import 'package:flutter_mvvm/ui/feature/profile/ticket/list/my_ticket_list_screen.dart';
 import 'package:flutter_mvvm/ui/feature/ticket/event/ticket_event_screen.dart';
 import 'package:flutter_mvvm/ui/feature/ticket/park/buy/ticket_park_buy_screen.dart';
@@ -156,6 +157,21 @@ GoRouter router() => GoRouter(
       redirect: _redirect,
       builder: (context, state) {
         return MyTicketListScreen();
+      },
+    ),
+    GoRoute(
+      path: Routes.profileTicketDetail,
+      redirect: _redirect,
+      builder: (context, state) {
+        final id = state.pathParameters['id'];
+        final ticket = state.extra as Ticket;
+        final event = Event.Events.where((item) => item.id == id).firstOrNull;
+
+        if (event != null) {
+          return MyTicketDetailScreen(event: event, ticket : ticket);
+        } else {
+          return HomeScreen();
+        }
       },
     ),
   ],

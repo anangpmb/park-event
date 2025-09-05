@@ -50,7 +50,7 @@ class ProfileEditScreen extends StatelessWidget {
                           height: 34,
                           decoration: BoxDecoration(
                             shape: BoxShape.circle,
-                            color: MyColors.blue_light,
+                            color: isDark ? MyColors.primary : MyColors.blue_light,
                           ),
                           child: SvgPicture.asset(
                             Assets.iconCamera,
@@ -121,6 +121,10 @@ class ProfileEditScreen extends StatelessWidget {
                                           Assets.iconGender,
                                           width: 24,
                                           height: 24,
+                                            colorFilter: ColorFilter.mode(
+                                              isDark ? Colors.white : MyColors.yellow,
+                                              BlendMode.srcIn,
+                                            )
                                         ),
                                         Expanded(
                                           flex: 1,
@@ -229,7 +233,7 @@ class ProfileEditScreen extends StatelessWidget {
                         context.pop();
                       },
                       style: ElevatedButton.styleFrom(
-                        backgroundColor: MyColors.blue_light,
+                        backgroundColor: isDark ? MyColors.primary : MyColors.blue_light,
                         foregroundColor: Colors.white,
                         shape: RoundedRectangleBorder(
                           borderRadius: BorderRadius.circular(12),

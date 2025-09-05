@@ -1,5 +1,12 @@
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:flutter_mvvm/config/core/base_state.dart';
+import 'package:flutter_mvvm/domain/models/event/event.dart';
+import 'package:flutter_mvvm/domain/models/ticket/ticket.dart';
+import 'package:flutter_mvvm/ui/feature/profile/ticket/list/component/item_my_ticket.dart';
+import 'package:flutter_mvvm/ui/feature/profile/ticket/list/my_ticket_list_state.dart';
+import 'package:flutter_mvvm/ui/feature/profile/ticket/list/my_ticket_list_view_model.dart';
 import 'package:flutter_mvvm/utils/res/colors.dart';
 import 'package:go_router/go_router.dart';
 
@@ -8,6 +15,11 @@ class MyTicketListScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final viewModel = context.read<MyTicketListViewModel>();
+    final events = Event.Events;
+    final tickets = Ticket.tickets;
+    final isDark = Theme.of(context).brightness == Brightness.dark;
+
     return Scaffold(
       body: SafeArea(
         child: Column(
@@ -22,35 +34,41 @@ class MyTicketListScreen extends StatelessWidget {
                     padding: const EdgeInsets.all(4.0),
                     decoration: BoxDecoration(
                       borderRadius: BorderRadius.circular(100),
-                      color: MyColors.blue_light,
+                      color: isDark
+                          ? MyColors.primary_dark
+                          : MyColors.blue_light,
                     ),
-                    child: Row(
-                      mainAxisSize: MainAxisSize.min, // Make the row shrink-wrap its children
-                      children: [
-                        // "Akan Datang" button
-                        Container(
-                          decoration: BoxDecoration(
-                            borderRadius: BorderRadius.circular(100),
-                            color: Colors.white,
-                          ),
-                          child: const Padding(
-                            padding: EdgeInsets.symmetric(horizontal: 16.0, vertical: 8.0),
-                            child: Text("Akan Datang"),
-                          ),
-                        ),
-
-                        // "Selesai" button
-                        Container(
-                          decoration: BoxDecoration(
-                            borderRadius: BorderRadius.circular(100),
-                            color: Colors.transparent, // Unselected state
-                          ),
-                          child: const Padding(
-                            padding: EdgeInsets.symmetric(horizontal: 16.0, vertical: 8.0),
-                            child: Text("Selesai"),
-                          ),
-                        ),
-                      ],
+                    child: BlocBuilder<MyTicketListViewModel, BaseState>(
+                      builder: (context, state) {
+                        if (state is BaseSuccess<MyTicketListState>) {
+                          return Row(
+                            mainAxisSize: MainAxisSize.min,
+                            // Make the row shrink-wrap its children
+                            children: [
+                              // "Akan Datang" button
+                              _buildTab(
+                                context,
+                                "Akan Datang",
+                                state.data.selectedTab == 0,
+                                () {
+                                  viewModel.setSelectedTab(0);
+                                },
+                              ),
+                              SizedBox(width: 8),
+                              _buildTab(
+                                context,
+                                "Selesai",
+                                state.data.selectedTab == 1,
+                                () {
+                                  viewModel.setSelectedTab(1);
+                                },
+                              ),
+                            ],
+                          );
+                        } else {
+                          return Container();
+                        }
+                      },
                     ),
                   ),
                 ),
@@ -67,8 +85,66 @@ class MyTicketListScreen extends StatelessWidget {
                 ),
               ],
             ),
+
+            BlocBuilder<MyTicketListViewModel, BaseState>(
+              builder: (context, state) {
+                final stateSuccess = state as BaseSuccess<MyTicketListState>;
+                return ListView.builder(
+                  itemCount: stateSuccess.data.selectedTab == 1 ? 1 : 2,
+                  shrinkWrap: true,
+                  itemBuilder: (context, index) {
+                    return ItemMyTicket(
+                      event: events[index],
+                      ticket: tickets[index],
+                    );
+                  },
+                );
+              },
+            ),
             // Other content of the screen goes here
           ],
+        ),
+      ),
+    );
+  }
+
+  Widget _buildTab(
+    BuildContext context,
+    String title,
+    bool isSelected,
+    Function() onTap,
+  ) {
+    final isDark = Theme.of(context).brightness == Brightness.dark;
+
+    return InkWell(
+      onTap: onTap,
+      child: AnimatedContainer(
+        duration: Duration(milliseconds: 300),
+        decoration: BoxDecoration(
+          borderRadius: BorderRadius.circular(100),
+          color: isSelected
+              ? isDark
+                    ? MyColors.primary
+                    : Colors.white
+              : isDark
+              ? MyColors.primary_dark
+              : MyColors.blue_light, // Unselected state
+        ),
+        child: Padding(
+          padding: EdgeInsets.symmetric(horizontal: 16.0, vertical: 8.0),
+          child: Text(
+            title,
+            style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+              fontWeight: FontWeight.w500,
+              color: isSelected
+                  ? isDark
+                        ? Colors.white
+                        : MyColors.blue_light
+                  : isDark
+                  ? MyColors.inactive_tab_on_dark
+                  : Colors.white,
+            ),
+          ),
         ),
       ),
     );

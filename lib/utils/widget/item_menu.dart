@@ -11,6 +11,8 @@ class ItemMenu extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final isDark = Theme.of(context).brightness == Brightness.dark;
+
     return Container(
       padding: EdgeInsets.symmetric(horizontal: 20, vertical: 16),
       child: Row(
@@ -30,7 +32,7 @@ class ItemMenu extends StatelessWidget {
                 fontSize: 16,
                 color: isLogout
                     ? Color(0xFFFF6B6B)
-                    : MyColors.text_info,
+                    : isDark ? Colors.white : MyColors.text_info,
                 fontWeight: FontWeight.w500,
               ),
             ),
@@ -39,7 +41,7 @@ class ItemMenu extends StatelessWidget {
             Icons.arrow_forward_ios,
             color: isLogout
                 ? Color(0xFFFF6B6B)
-                : Colors.grey,
+                : isDark ? Colors.white : Colors.grey,
             size: 16,
           ),
         ],

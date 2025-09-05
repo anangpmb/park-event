@@ -6,6 +6,7 @@ import 'package:flutter_mvvm/ui/feature/event/detail/event_detail_view_model.dar
 import 'package:flutter_mvvm/ui/feature/home/home_view_model.dart';
 import 'package:flutter_mvvm/ui/feature/payment/invoice/payment_invoice_view_model.dart';
 import 'package:flutter_mvvm/ui/feature/profile/edit/profile_edit_view_model.dart';
+import 'package:flutter_mvvm/ui/feature/profile/ticket/list/my_ticket_list_view_model.dart';
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:provider/provider.dart';
 import 'package:provider/single_child_widget.dart';
@@ -45,6 +46,9 @@ List<SingleChildWidget> get blocProvider {
     ),
     BlocProvider<ProfileEditViewModel>(
       create: (context) => ProfileEditViewModel(),
+    ),
+    BlocProvider<MyTicketListViewModel>(
+      create: (context) => MyTicketListViewModel(),
     ),
   ];
 }

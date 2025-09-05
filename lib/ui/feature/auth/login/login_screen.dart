@@ -4,6 +4,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_mvvm/config/core/base_state.dart';
 import 'package:flutter_mvvm/routing/session_cubit.dart';
 import 'package:flutter_mvvm/ui/feature/auth/login/login_view_model.dart';
+import 'package:flutter_mvvm/utils/helper/dialog.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:go_router/go_router.dart';
 
@@ -74,7 +75,7 @@ class LoginScreen extends StatelessWidget {
                   child: Container(
                       width: 200,
                       height: 200,
-                      child: SvgPicture.asset(Assets.imgStateSinging)),
+                      child: SvgPicture.asset(isDark ? Assets.imgStateSingingDark : Assets.imgStateSinging)),
                 ),
                 SizedBox(height: 32),
                 TextField(
@@ -123,9 +124,11 @@ class LoginScreen extends StatelessWidget {
                   width: double.infinity,
                   height: 50,
                   child: ElevatedButton(
-                    onPressed: () async {
-                      await session.createSession("asd");
-                      context.go(Routes.home);
+                    onPressed: () {
+                      CustomDialog().showRoleSelectionDialog(context, (role) async {
+                        await session.createSession(role);
+                        context.go(Routes.home);
+                      });
                     },
                     style: ElevatedButton.styleFrom(
                       backgroundColor: primaryColor,

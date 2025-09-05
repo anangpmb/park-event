@@ -1,9 +1,11 @@
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_mvvm/domain/models/profile_menu.dart';
 import 'package:flutter_mvvm/domain/models/user/user.dart';
 import 'package:flutter_mvvm/generated/assets.dart';
 import 'package:flutter_mvvm/routing/routes.dart';
+import 'package:flutter_mvvm/routing/session_cubit.dart';
 import 'package:flutter_mvvm/ui/feature/profile/menu/component/profile_header.dart';
 import 'package:flutter_mvvm/ui/feature/profile/menu/component/profile_menu_item.dart';
 import 'package:flutter_mvvm/utils/res/colors.dart';
@@ -15,6 +17,7 @@ class ProfileMenuScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final session = context.read<SessionCubit>();
     final menus = ProfileMenu.menus;
     final user = User(id: 1, name: "John Doe", email: "john.doe@gmail.com", photo: Assets.imgPhotoProfile, phone: "+62 857374234", gender: "Laki-laki");
     return Scaffold(
@@ -43,11 +46,14 @@ class ProfileMenuScreen extends StatelessWidget {
             shrinkWrap: true,
             itemCount: menus.length,
             itemBuilder: (context, index) {
-              return ProfileMenuItem(item: menus[index], onTap: (menu) {
-                if (index == 0){
+              return ProfileMenuItem(item: menus[index], onTap: (menu) async {
+                if (menus[index].title == "Profil"){
                   context.push(Routes.profileEdit, extra: user);
-                }else if (index == 1){
+                }else if (menus[index].title == "Tiket Saya"){
                   context.push(Routes.profileTicket);
+                }else if(menus[index].title == "Keluar"){
+                  await session.clearSession();
+                  context.go(Routes.login);
                 }
               });
             },

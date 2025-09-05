@@ -25,5 +25,6 @@ class Assets {
   static const String imgPhotoProfile = 'assets/img/photo_profile.png';
   static const String imgStateParking = 'assets/img/state_parking.svg';
   static const String imgStateSinging = 'assets/img/state_singing.svg';
+  static const String imgStateSingingDark = 'assets/img/state_singing_dark.svg';
 
 }
