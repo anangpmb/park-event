@@ -52,6 +52,31 @@ class NavigationService {
     return [start, end];
   }
 
+  Future<List<LatLng>> getOSRMTrip(String coordinate) async {
+    final String cacheKey = coordinate;
+
+    if (_routeCache.containsKey(cacheKey)) {
+      return _routeCache[cacheKey]!;
+    }
+
+    final String url =
+        '$osrmBaseUrl/trip/v1/driving/'
+        '$coordinate'
+        '?source=first&destination=last&roundtrip=false'
+        '&overview=full&geometries=polyline6';
+
+    print(url);
+
+    final res = await http.get(Uri.parse(url));
+
+    if (res.statusCode != 200) {
+      throw Exception('OSRM trip failed');
+    }
+    final Map<String, dynamic> data = json.decode(res.body);
+    final geometry = data['trips'][0]['geometry'] as String;
+    return decodePolyline6(geometry); // implement polyline6 decoder
+  }
+
   /// Calculate distance between two LatLng points using Haversine formula
   double calculateDistance(LatLng point1, LatLng point2) {
     const double earthRadius = 6371000; // meters
@@ -281,4 +306,64 @@ class NavigationService {
       ),
     ];
   }
+
+  List<LatLng> decodePolyline6(String polyline) {
+    final List<LatLng> points = [];
+    int index = 0, lat = 0, lng = 0;
+
+    while (index < polyline.length) {
+      int result = 0, shift = 0, byte;
+
+      // latitude
+      do {
+        byte = polyline.codeUnitAt(index++) - 63;
+        result |= (byte & 0x1f) << shift;
+        shift += 5;
+      } while (byte >= 0x20);
+      final dlat = ((result & 1) != 0) ? ~(result >> 1) : (result >> 1);
+      lat += dlat;
+
+      // longitude
+      result = 0;
+      shift = 0;
+      do {
+        byte = polyline.codeUnitAt(index++) - 63;
+        result |= (byte & 0x1f) << shift;
+        shift += 5;
+      } while (byte >= 0x20);
+      final dlng = ((result & 1) != 0) ? ~(result >> 1) : (result >> 1);
+      lng += dlng;
+
+      points.add(LatLng(lat / 1e6, lng / 1e6));
+    }
+    return points;
+  }
+
+  /// Encode a sequence of LatLng into polyline6 (1e-6 precision).
+  String encodePolyline6(Iterable<LatLng> points) {
+    int lastLat = 0, lastLng = 0;
+    final StringBuffer out = StringBuffer();
+
+    for (final p in points) {
+      final lat = (p.latitude * 1e6).round();
+      final lng = (p.longitude * 1e6).round();
+
+      _encodeValue(lat - lastLat, out);
+      _encodeValue(lng - lastLng, out);
+
+      lastLat = lat;
+      lastLng = lng;
+    }
+    return out.toString();
+  }
+
+  void _encodeValue(int value, StringBuffer out) {
+    value = value < 0 ? ~(value << 1) : (value << 1);
+    while (value >= 0x20) {
+      out.writeCharCode((0x20 | (value & 0x1f)) + 63);
+      value >>= 5;
+    }
+    out.writeCharCode(value + 63);
+  }
+
 }

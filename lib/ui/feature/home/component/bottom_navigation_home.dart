@@ -35,7 +35,7 @@ class BottomNavigationHome extends StatelessWidget {
           children: items.asMap().entries.map((entry) {
             int index = entry.key;
             HomeNavigationItem value = entry.value;
-            return Expanded(
+            return Flexible(
               flex: 1,
               child: InkWell(
                 onTap: (){
@@ -67,6 +67,8 @@ class BottomNavigationHome extends StatelessWidget {
             children: [
               SvgPicture.asset(
                 item.icon,
+                width: 24,
+                fit: BoxFit.scaleDown,
                 colorFilter: ColorFilter.mode(color, BlendMode.srcIn),
               ),
               if (item.label != null) ...[

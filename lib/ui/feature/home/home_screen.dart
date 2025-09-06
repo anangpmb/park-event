@@ -4,6 +4,7 @@ import 'package:park_navigate/ui/feature/event/list/event_screen.dart';
 import 'package:park_navigate/ui/feature/home/component/bottom_navigation_home.dart';
 import 'package:park_navigate/ui/feature/home/home_state.dart';
 import 'package:park_navigate/ui/feature/map/map_screen.dart';
+import 'package:park_navigate/ui/feature/map/map_view_model.dart';
 import 'package:park_navigate/ui/feature/profile/menu/profile_menu_screen.dart';
 
 import '../../../config/core/base_state.dart';
@@ -32,6 +33,11 @@ class HomeScreen extends StatelessWidget {
             children: _screens,
             physics: NeverScrollableScrollPhysics(),
             onPageChanged: (index) {
+              if(index != 1){
+                context.read<MapViewModel>().onDisappear();
+              }else{
+                context.read<MapViewModel>().onAppear();
+              }
               //viewModel.setCurrentNavigationItem(index);
             },
           ),

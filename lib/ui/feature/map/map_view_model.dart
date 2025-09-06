@@ -1,6 +1,7 @@
 import 'dart:async';
 import 'dart:math';
 
+import 'package:flutter_map/flutter_map.dart';
 import 'package:park_navigate/config/core/base_cubit.dart';
 import 'package:park_navigate/data/services/location/navigation_service.dart';
 import 'package:park_navigate/domain/models/event/event.dart';
@@ -14,8 +15,28 @@ class MapViewModel extends BaseCubit<MapState> {
     _startListeningLocation();
   }
 
+  MapController mapController = MapController();
   StreamSubscription<Position>? _positionSub;
 
+  // Call when screen becomes visible
+  Future<void> onAppear() async {
+    await load();
+    await _resumeLocation();
+  }
+
+  // Call when screen goes away
+  Future<void> onDisappear() async {
+    await _pauseLocation();
+  }
+
+  Future<void> _resumeLocation() async {
+    print("jalan lagi");
+    await _startListeningLocation();
+  }
+
+  Future<void> _pauseLocation() async {
+    _positionSub?.pause();
+  }
 
   MapState uiState = MapState(routePoints: [], isLoading: true, routeInfo: '');
   final NavigationService _navigationService = NavigationService();
@@ -60,16 +81,18 @@ class MapViewModel extends BaseCubit<MapState> {
     _positionSub?.cancel();
     _positionSub = Geolocator.getPositionStream(locationSettings: settings)
         .listen((pos) {
-      _handleNewPosition(pos);
-    });
+          LatLng position = LatLng(pos.latitude, pos.longitude);
+          _handleNewPosition(position);
+        });
+
+    if (uiState.userLocation != null) {
+      _handleNewPosition(uiState.userLocation!);
+    }
   }
 
-  Future<void> _handleNewPosition(Position position) async {
+  Future<void> _handleNewPosition(LatLng position) async {
     // Update UI state with new user location
-    uiState = uiState.copyWith(
-      userLocation: LatLng(position.latitude, position.longitude),
-      isLoading: false,
-    );
+    uiState = uiState.copyWith(userLocation: position, isLoading: false);
     emitSuccess(uiState);
 
     // build waypoints
@@ -79,13 +102,21 @@ class MapViewModel extends BaseCubit<MapState> {
     ];
 
     // recalc route
-    final optimizedRoute = await _navigationService.getOptimizedRoute(waypoints);
+    List<LatLng> optimizedRoute = await _navigationService.getOptimizedRoute(
+      waypoints,
+    );
+
+    // final coords = optimizedRoute
+    //     .map((p) => '${p.longitude},${p.latitude}')
+    //     .join(';');
+    //
+    // List<LatLng> finalRoute = await _navigationService.getOSRMTrip(coords);
     double distance = _calculateDistance(optimizedRoute);
 
     uiState = uiState.copyWith(
       routePoints: optimizedRoute,
       routeInfo:
-      "Distance: ${distance.toStringAsFixed(1)} km\nEstimated time: ${(distance / 40 * 60).toInt()} minutes",
+          "Distance: ${distance.toStringAsFixed(1)} km\nEstimated time: ${(distance / 40 * 60).toInt()} minutes",
     );
     emitSuccess(uiState);
   }
