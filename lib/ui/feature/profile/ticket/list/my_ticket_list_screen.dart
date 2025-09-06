@@ -1,13 +1,13 @@
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:flutter_mvvm/config/core/base_state.dart';
-import 'package:flutter_mvvm/domain/models/event/event.dart';
-import 'package:flutter_mvvm/domain/models/ticket/ticket.dart';
-import 'package:flutter_mvvm/ui/feature/profile/ticket/list/component/item_my_ticket.dart';
-import 'package:flutter_mvvm/ui/feature/profile/ticket/list/my_ticket_list_state.dart';
-import 'package:flutter_mvvm/ui/feature/profile/ticket/list/my_ticket_list_view_model.dart';
-import 'package:flutter_mvvm/utils/res/colors.dart';
+import 'package:park_navigate/config/core/base_state.dart';
+import 'package:park_navigate/domain/models/event/event.dart';
+import 'package:park_navigate/domain/models/ticket/ticket.dart';
+import 'package:park_navigate/ui/feature/profile/ticket/list/component/item_my_ticket.dart';
+import 'package:park_navigate/ui/feature/profile/ticket/list/my_ticket_list_state.dart';
+import 'package:park_navigate/ui/feature/profile/ticket/list/my_ticket_list_view_model.dart';
+import 'package:park_navigate/utils/res/colors.dart';
 import 'package:go_router/go_router.dart';
 
 class MyTicketListScreen extends StatelessWidget {

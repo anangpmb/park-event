@@ -1,4 +1,4 @@
-import 'package:flutter_mvvm/ui/feature/auth/login/login_state.dart';
+import 'package:park_navigate/ui/feature/auth/login/login_state.dart';
 
 import '../../../../config/core/base_cubit.dart';
 

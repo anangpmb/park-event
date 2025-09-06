@@ -1,17 +1,24 @@
+import 'dart:async';
 import 'dart:math';
 
-import 'package:flutter_mvvm/config/core/base_cubit.dart';
-import 'package:flutter_mvvm/domain/models/event/event.dart';
-import 'package:flutter_mvvm/ui/feature/map/map_state.dart';
+import 'package:park_navigate/config/core/base_cubit.dart';
+import 'package:park_navigate/data/services/location/navigation_service.dart';
+import 'package:park_navigate/domain/models/event/event.dart';
+import 'package:park_navigate/ui/feature/map/map_state.dart';
 import 'package:latlong2/latlong.dart';
 import 'package:geolocator/geolocator.dart';
 
 class MapViewModel extends BaseCubit<MapState> {
   MapViewModel() {
     load();
+    _startListeningLocation();
   }
 
+  StreamSubscription<Position>? _positionSub;
+
+
   MapState uiState = MapState(routePoints: [], isLoading: true, routeInfo: '');
+  final NavigationService _navigationService = NavigationService();
 
   Future<void> load() async {
     try {
@@ -19,6 +26,7 @@ class MapViewModel extends BaseCubit<MapState> {
         routePoints: [],
         isLoading: true,
         routeInfo: "",
+        event: Event.Events.first,
       );
       emitSuccess(uiState);
     } catch (error) {
@@ -26,7 +34,63 @@ class MapViewModel extends BaseCubit<MapState> {
     }
   }
 
-  Future<void> _getUserLocation(Event event) async {
+  Future<void> _startListeningLocation() async {
+    // ensure permissions
+    bool serviceEnabled = await Geolocator.isLocationServiceEnabled();
+    if (!serviceEnabled) {
+      emitError("Location services are disabled");
+      return;
+    }
+
+    LocationPermission permission = await Geolocator.checkPermission();
+    if (permission == LocationPermission.denied) {
+      permission = await Geolocator.requestPermission();
+      if (permission == LocationPermission.denied) {
+        emitError("Location permissions are denied");
+        return;
+      }
+    }
+
+    // subscribe to realtime updates
+    final settings = const LocationSettings(
+      accuracy: LocationAccuracy.best,
+      distanceFilter: 10, // meters before new event triggers
+    );
+
+    _positionSub?.cancel();
+    _positionSub = Geolocator.getPositionStream(locationSettings: settings)
+        .listen((pos) {
+      _handleNewPosition(pos);
+    });
+  }
+
+  Future<void> _handleNewPosition(Position position) async {
+    // Update UI state with new user location
+    uiState = uiState.copyWith(
+      userLocation: LatLng(position.latitude, position.longitude),
+      isLoading: false,
+    );
+    emitSuccess(uiState);
+
+    // build waypoints
+    final List<LatLng> waypoints = [
+      uiState.userLocation!,
+      uiState.event!.location,
+    ];
+
+    // recalc route
+    final optimizedRoute = await _navigationService.getOptimizedRoute(waypoints);
+    double distance = _calculateDistance(optimizedRoute);
+
+    uiState = uiState.copyWith(
+      routePoints: optimizedRoute,
+      routeInfo:
+      "Distance: ${distance.toStringAsFixed(1)} km\nEstimated time: ${(distance / 40 * 60).toInt()} minutes",
+    );
+    emitSuccess(uiState);
+  }
+
+  Future<void> _getUserLocation() async {
     try {
       bool serviceEnabled = await Geolocator.isLocationServiceEnabled();
       if (!serviceEnabled) {
@@ -48,7 +112,22 @@ class MapViewModel extends BaseCubit<MapState> {
       );
       emitSuccess(uiState);
 
-      _calculateRoute(event);
+      final List<LatLng> waypoints = [
+        uiState.userLocation!,
+        uiState.event!.location,
+      ];
+      // _calculateRoute(uiState.event);
+      final optimizedRoute = await _navigationService.getOptimizedRoute(
+        waypoints,
+      );
+
+      double distance = _calculateDistance(optimizedRoute);
+      uiState = uiState.copyWith(
+        routePoints: optimizedRoute,
+        routeInfo:
+            "Distance: ${distance.toStringAsFixed(1)} km\nEstimated time: ${(distance / 40 * 60).toInt()} minutes",
+      );
+      emitSuccess(uiState);
     } catch (e) {
       uiState = uiState.copyWith(
         userLocation: LatLng(-6.2088, 106.8456),
@@ -56,16 +135,16 @@ class MapViewModel extends BaseCubit<MapState> {
       );
       emitSuccess(uiState);
 
-      _calculateRoute(event);
+      _calculateRoute(uiState.event);
     }
   }
 
-  void _calculateRoute(Event event) {
-    if (uiState.userLocation == null) return;
+  void _calculateRoute(Event? event) {
+    if (uiState.userLocation == null || uiState.event == null) return;
 
     // Simple Dijkstra-like algorithm simulation
     // In real app, you would use actual road network data
-    List<LatLng> route = _dijkstraRoute(uiState.userLocation!, event.location);
+    List<LatLng> route = _dijkstraRoute(uiState.userLocation!, event!.location);
 
     double distance = _calculateDistance(route);
     uiState = uiState.copyWith(
@@ -121,5 +200,11 @@ class MapViewModel extends BaseCubit<MapState> {
 
     double c = 2 * atan2(sqrt(a), sqrt(1 - a));
     return earthRadius * c;
+  }
+
+  @override
+  Future<void> close() {
+    _positionSub?.cancel();
+    return super.close();
   }
 }

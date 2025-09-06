@@ -1,8 +1,8 @@
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_mvvm/domain/models/user/user.dart';
-import 'package:flutter_mvvm/generated/assets.dart';
-import 'package:flutter_mvvm/utils/res/colors.dart';
+import 'package:park_navigate/domain/models/user/user.dart';
+import 'package:park_navigate/generated/assets.dart';
+import 'package:park_navigate/utils/res/colors.dart';
 import 'package:flutter_svg/svg.dart';
 
 class ProfileHeader extends StatelessWidget {

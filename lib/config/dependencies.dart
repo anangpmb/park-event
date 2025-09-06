@@ -1,12 +1,13 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:flutter_mvvm/data/repositories/user/user_repository.dart';
-import 'package:flutter_mvvm/data/repositories/user/user_repository_remote.dart';
-import 'package:flutter_mvvm/ui/feature/auth/login/login_view_model.dart';
-import 'package:flutter_mvvm/ui/feature/event/detail/event_detail_view_model.dart';
-import 'package:flutter_mvvm/ui/feature/home/home_view_model.dart';
-import 'package:flutter_mvvm/ui/feature/payment/invoice/payment_invoice_view_model.dart';
-import 'package:flutter_mvvm/ui/feature/profile/edit/profile_edit_view_model.dart';
-import 'package:flutter_mvvm/ui/feature/profile/ticket/list/my_ticket_list_view_model.dart';
+import 'package:park_navigate/data/repositories/user/user_repository.dart';
+import 'package:park_navigate/data/repositories/user/user_repository_remote.dart';
+import 'package:park_navigate/ui/feature/auth/login/login_view_model.dart';
+import 'package:park_navigate/ui/feature/event/detail/event_detail_view_model.dart';
+import 'package:park_navigate/ui/feature/home/home_view_model.dart';
+import 'package:park_navigate/ui/feature/map/map_view_model.dart';
+import 'package:park_navigate/ui/feature/payment/invoice/payment_invoice_view_model.dart';
+import 'package:park_navigate/ui/feature/profile/edit/profile_edit_view_model.dart';
+import 'package:park_navigate/ui/feature/profile/ticket/list/my_ticket_list_view_model.dart';
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:provider/provider.dart';
 import 'package:provider/single_child_widget.dart';
@@ -49,6 +50,9 @@ List<SingleChildWidget> get blocProvider {
     ),
     BlocProvider<MyTicketListViewModel>(
       create: (context) => MyTicketListViewModel(),
+    ),
+    BlocProvider<MapViewModel>(
+      create: (context) => MapViewModel(),
     ),
   ];
 }

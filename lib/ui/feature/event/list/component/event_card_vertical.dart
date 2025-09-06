@@ -1,9 +1,9 @@
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_mvvm/domain/models/event/event.dart';
-import 'package:flutter_mvvm/generated/assets.dart';
-import 'package:flutter_mvvm/utils/helper/date.dart';
-import 'package:flutter_mvvm/utils/res/colors.dart';
+import 'package:park_navigate/domain/models/event/event.dart';
+import 'package:park_navigate/generated/assets.dart';
+import 'package:park_navigate/utils/helper/date.dart';
+import 'package:park_navigate/utils/res/colors.dart';
 import 'package:flutter_svg/svg.dart';
 
 class EventCardVertical extends StatelessWidget {

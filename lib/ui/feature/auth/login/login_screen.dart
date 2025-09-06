@@ -1,10 +1,10 @@
 import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:flutter_mvvm/config/core/base_state.dart';
-import 'package:flutter_mvvm/routing/session_cubit.dart';
-import 'package:flutter_mvvm/ui/feature/auth/login/login_view_model.dart';
-import 'package:flutter_mvvm/utils/helper/dialog.dart';
+import 'package:park_navigate/config/core/base_state.dart';
+import 'package:park_navigate/routing/session_cubit.dart';
+import 'package:park_navigate/ui/feature/auth/login/login_view_model.dart';
+import 'package:park_navigate/utils/helper/dialog.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:go_router/go_router.dart';
 

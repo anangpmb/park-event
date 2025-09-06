@@ -1,15 +1,15 @@
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:flutter_mvvm/domain/models/profile_menu.dart';
-import 'package:flutter_mvvm/domain/models/user/user.dart';
-import 'package:flutter_mvvm/generated/assets.dart';
-import 'package:flutter_mvvm/routing/routes.dart';
-import 'package:flutter_mvvm/routing/session_cubit.dart';
-import 'package:flutter_mvvm/ui/feature/profile/menu/component/profile_header.dart';
-import 'package:flutter_mvvm/ui/feature/profile/menu/component/profile_menu_item.dart';
-import 'package:flutter_mvvm/utils/res/colors.dart';
-import 'package:flutter_mvvm/utils/widget/item_menu.dart';
+import 'package:park_navigate/domain/models/profile_menu.dart';
+import 'package:park_navigate/domain/models/user/user.dart';
+import 'package:park_navigate/generated/assets.dart';
+import 'package:park_navigate/routing/routes.dart';
+import 'package:park_navigate/routing/session_cubit.dart';
+import 'package:park_navigate/ui/feature/profile/menu/component/profile_header.dart';
+import 'package:park_navigate/ui/feature/profile/menu/component/profile_menu_item.dart';
+import 'package:park_navigate/utils/res/colors.dart';
+import 'package:park_navigate/utils/widget/item_menu.dart';
 import 'package:go_router/go_router.dart';
 
 class ProfileMenuScreen extends StatelessWidget {

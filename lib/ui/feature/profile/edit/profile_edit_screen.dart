@@ -1,10 +1,10 @@
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:flutter_mvvm/config/core/base_state.dart';
-import 'package:flutter_mvvm/domain/models/user/user.dart';
-import 'package:flutter_mvvm/ui/feature/profile/edit/profile_edit_state.dart';
-import 'package:flutter_mvvm/ui/feature/profile/edit/profile_edit_view_model.dart';
+import 'package:park_navigate/config/core/base_state.dart';
+import 'package:park_navigate/domain/models/user/user.dart';
+import 'package:park_navigate/ui/feature/profile/edit/profile_edit_state.dart';
+import 'package:park_navigate/ui/feature/profile/edit/profile_edit_view_model.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:go_router/go_router.dart';
 

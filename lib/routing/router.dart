@@ -3,24 +3,24 @@ import 'dart:ffi';
 
 import 'package:flutter/cupertino.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:flutter_mvvm/domain/models/event/event.dart';
-import 'package:flutter_mvvm/domain/models/ticket/ticket.dart';
-import 'package:flutter_mvvm/domain/models/user/user.dart';
-import 'package:flutter_mvvm/routing/routes.dart';
-import 'package:flutter_mvvm/routing/session_cubit.dart';
-import 'package:flutter_mvvm/ui/feature/auth/login/login_screen.dart';
-import 'package:flutter_mvvm/ui/feature/auth/otp/otp_screen.dart';
-import 'package:flutter_mvvm/ui/feature/auth/register/register_screen.dart';
-import 'package:flutter_mvvm/ui/feature/event/detail/event_detail_screen.dart';
-import 'package:flutter_mvvm/ui/feature/payment/invoice/payment_invoice_screen.dart';
-import 'package:flutter_mvvm/ui/feature/payment/invoice/payment_invoice_view_model.dart';
-import 'package:flutter_mvvm/ui/feature/payment/summary/payment_summary_screen.dart';
-import 'package:flutter_mvvm/ui/feature/profile/edit/profile_edit_screen.dart';
-import 'package:flutter_mvvm/ui/feature/profile/ticket/detail/my_ticket_detail_screen.dart';
-import 'package:flutter_mvvm/ui/feature/profile/ticket/list/my_ticket_list_screen.dart';
-import 'package:flutter_mvvm/ui/feature/ticket/event/ticket_event_screen.dart';
-import 'package:flutter_mvvm/ui/feature/ticket/park/buy/ticket_park_buy_screen.dart';
-import 'package:flutter_mvvm/ui/feature/ticket/park/confirmation/ticket_park_screen.dart';
+import 'package:park_navigate/domain/models/event/event.dart';
+import 'package:park_navigate/domain/models/ticket/ticket.dart';
+import 'package:park_navigate/domain/models/user/user.dart';
+import 'package:park_navigate/routing/routes.dart';
+import 'package:park_navigate/routing/session_cubit.dart';
+import 'package:park_navigate/ui/feature/auth/login/login_screen.dart';
+import 'package:park_navigate/ui/feature/auth/otp/otp_screen.dart';
+import 'package:park_navigate/ui/feature/auth/register/register_screen.dart';
+import 'package:park_navigate/ui/feature/event/detail/event_detail_screen.dart';
+import 'package:park_navigate/ui/feature/payment/invoice/payment_invoice_screen.dart';
+import 'package:park_navigate/ui/feature/payment/invoice/payment_invoice_view_model.dart';
+import 'package:park_navigate/ui/feature/payment/summary/payment_summary_screen.dart';
+import 'package:park_navigate/ui/feature/profile/edit/profile_edit_screen.dart';
+import 'package:park_navigate/ui/feature/profile/ticket/detail/my_ticket_detail_screen.dart';
+import 'package:park_navigate/ui/feature/profile/ticket/list/my_ticket_list_screen.dart';
+import 'package:park_navigate/ui/feature/ticket/event/ticket_event_screen.dart';
+import 'package:park_navigate/ui/feature/ticket/park/buy/ticket_park_buy_screen.dart';
+import 'package:park_navigate/ui/feature/ticket/park/confirmation/ticket_park_screen.dart';
 import 'package:go_router/go_router.dart';
 import 'package:provider/provider.dart';
 
@@ -181,10 +181,11 @@ GoRouter router() => GoRouter(
 Future<String?> _redirect(BuildContext context, GoRouterState state) async {
   // if the user is not logged in, they need to login
   final session = context.read<SessionCubit>();
-  session.checkSession();
+  await session.checkSession();
 
   final bool loggedIn = session.state != null;
   final bool loggingIn = state.matchedLocation == Routes.login;
+  print("apakah login $loggedIn");
   if (!loggedIn) {
     return Routes.login;
   }

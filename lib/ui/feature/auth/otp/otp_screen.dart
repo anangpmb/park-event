@@ -1,6 +1,6 @@
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_mvvm/routing/routes.dart';
+import 'package:park_navigate/routing/routes.dart';
 import 'package:go_router/go_router.dart';
 
 class OtpScreen extends StatelessWidget {

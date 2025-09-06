@@ -1,5 +1,5 @@
-import 'package:flutter_mvvm/data/repositories/user/user_repository.dart';
-import 'package:flutter_mvvm/domain/models/base_response.dart';
+import 'package:park_navigate/data/repositories/user/user_repository.dart';
+import 'package:park_navigate/domain/models/base_response.dart';
 
 import '../../../domain/models/user/user.dart';
 import '../../services/api_client_dio.dart';

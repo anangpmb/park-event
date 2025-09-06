@@ -1,5 +1,5 @@
-import 'package:flutter_mvvm/config/core/base_cubit.dart';
-import 'package:flutter_mvvm/ui/feature/profile/ticket/list/my_ticket_list_state.dart';
+import 'package:park_navigate/config/core/base_cubit.dart';
+import 'package:park_navigate/ui/feature/profile/ticket/list/my_ticket_list_state.dart';
 
 class MyTicketListViewModel extends BaseCubit<MyTicketListState> {
   MyTicketListViewModel() {

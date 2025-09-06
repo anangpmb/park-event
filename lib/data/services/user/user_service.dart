@@ -1,4 +1,4 @@
-import 'package:flutter_mvvm/domain/models/user/user.dart';
+import 'package:park_navigate/domain/models/user/user.dart';
 
 import '../../../domain/models/base_response.dart';
 import '../api_client_dio.dart';

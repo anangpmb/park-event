@@ -1,4 +1,4 @@
-import 'package:flutter_mvvm/generated/assets.dart';
+import 'package:park_navigate/generated/assets.dart';
 import 'package:freezed_annotation/freezed_annotation.dart';
 
 part 'profile_menu.freezed.dart';

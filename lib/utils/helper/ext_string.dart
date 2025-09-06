@@ -1,4 +1,4 @@
-import 'package:flutter_mvvm/utils/res/strings.dart';
+import 'package:park_navigate/utils/res/strings.dart';
 
 extension SessionRole on String? {
   bool isUser() {

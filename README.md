@@ -1,4 +1,4 @@
-# flutter_mvvm
+# park_navigate
 
 Starter Flutter Project with MVVM
 

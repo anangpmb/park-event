@@ -1,4 +1,4 @@
-package com.anang.flutter_mvvm
+package com.anang.park_navigate
 
 import io.flutter.embedding.android.FlutterActivity
 

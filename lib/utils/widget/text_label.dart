@@ -1,6 +1,6 @@
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_mvvm/utils/res/colors.dart';
+import 'package:park_navigate/utils/res/colors.dart';
 
 class TextLabelDark extends StatelessWidget {
   final String label;

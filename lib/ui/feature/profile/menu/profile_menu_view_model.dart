@@ -1,8 +1,8 @@
-import 'package:flutter_mvvm/config/core/base_cubit.dart';
-import 'package:flutter_mvvm/config/core/base_state.dart';
-import 'package:flutter_mvvm/domain/models/profile_menu.dart';
-import 'package:flutter_mvvm/domain/models/user/user.dart';
-import 'package:flutter_mvvm/ui/feature/profile/menu/profile_menu_state.dart';
+import 'package:park_navigate/config/core/base_cubit.dart';
+import 'package:park_navigate/config/core/base_state.dart';
+import 'package:park_navigate/domain/models/profile_menu.dart';
+import 'package:park_navigate/domain/models/user/user.dart';
+import 'package:park_navigate/ui/feature/profile/menu/profile_menu_state.dart';
 
 class ProfileMenuViewModel extends BaseCubit<ProfileMenuState> {
   ProfileMenuViewModel() {}

@@ -1,14 +1,14 @@
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:flutter_mvvm/config/core/base_state.dart';
-import 'package:flutter_mvvm/domain/models/event/event.dart';
-import 'package:flutter_mvvm/domain/models/ticket/ticket.dart';
-import 'package:flutter_mvvm/routing/routes.dart';
-import 'package:flutter_mvvm/ui/feature/event/detail/event_detail_state.dart';
-import 'package:flutter_mvvm/ui/feature/event/detail/event_detail_view_model.dart';
-import 'package:flutter_mvvm/utils/helper/date.dart';
-import 'package:flutter_mvvm/utils/helper/ext_int.dart';
+import 'package:park_navigate/config/core/base_state.dart';
+import 'package:park_navigate/domain/models/event/event.dart';
+import 'package:park_navigate/domain/models/ticket/ticket.dart';
+import 'package:park_navigate/routing/routes.dart';
+import 'package:park_navigate/ui/feature/event/detail/event_detail_state.dart';
+import 'package:park_navigate/ui/feature/event/detail/event_detail_view_model.dart';
+import 'package:park_navigate/utils/helper/date.dart';
+import 'package:park_navigate/utils/helper/ext_int.dart';
 import 'package:go_router/go_router.dart';
 
 class EventDetailScreen extends StatelessWidget {

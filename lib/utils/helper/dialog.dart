@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_mvvm/utils/res/strings.dart';
+import 'package:park_navigate/utils/res/strings.dart';
 
 class CustomDialog {
   Future<String?> showRoleSelectionDialog(

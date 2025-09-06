@@ -1,6 +1,6 @@
 import 'package:flutter/cupertino.dart';
-import 'package:flutter_mvvm/config/core/base_cubit.dart';
-import 'package:flutter_mvvm/ui/feature/home/home_state.dart' show HomeState;
+import 'package:park_navigate/config/core/base_cubit.dart';
+import 'package:park_navigate/ui/feature/home/home_state.dart' show HomeState;
 
 import '../../../data/repositories/user/user_repository.dart';
 

@@ -1,7 +1,7 @@
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_mvvm/domain/models/event/event.dart';
-import 'package:flutter_mvvm/domain/models/ticket/ticket.dart';
+import 'package:park_navigate/domain/models/event/event.dart';
+import 'package:park_navigate/domain/models/ticket/ticket.dart';
 import 'package:flutter_svg/svg.dart';
 
 import '../../../../../generated/assets.dart';

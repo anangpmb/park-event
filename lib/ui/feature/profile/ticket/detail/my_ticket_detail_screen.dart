@@ -1,12 +1,12 @@
 import 'package:dotted_line/dotted_line.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_mvvm/domain/models/event/event.dart';
-import 'package:flutter_mvvm/domain/models/ticket/ticket.dart';
-import 'package:flutter_mvvm/generated/assets.dart';
-import 'package:flutter_mvvm/ui/feature/profile/ticket/detail/component/my_ticket_info.dart';
-import 'package:flutter_mvvm/ui/feature/ticket/event/component/ticket_detail_card.dart';
-import 'package:flutter_mvvm/utils/res/colors.dart';
+import 'package:park_navigate/domain/models/event/event.dart';
+import 'package:park_navigate/domain/models/ticket/ticket.dart';
+import 'package:park_navigate/generated/assets.dart';
+import 'package:park_navigate/ui/feature/profile/ticket/detail/component/my_ticket_info.dart';
+import 'package:park_navigate/ui/feature/ticket/event/component/ticket_detail_card.dart';
+import 'package:park_navigate/utils/res/colors.dart';
 import 'package:go_router/go_router.dart';
 import 'package:pretty_qr_code/pretty_qr_code.dart';
 

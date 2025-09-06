@@ -1,11 +1,11 @@
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:flutter_mvvm/domain/models/event/event.dart';
-import 'package:flutter_mvvm/routing/routes.dart';
-import 'package:flutter_mvvm/routing/session_cubit.dart';
-import 'package:flutter_mvvm/utils/helper/date.dart';
-import 'package:flutter_mvvm/utils/res/colors.dart';
+import 'package:park_navigate/domain/models/event/event.dart';
+import 'package:park_navigate/routing/routes.dart';
+import 'package:park_navigate/routing/session_cubit.dart';
+import 'package:park_navigate/utils/helper/date.dart';
+import 'package:park_navigate/utils/res/colors.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:go_router/go_router.dart';
 

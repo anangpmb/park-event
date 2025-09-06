@@ -1,32 +1,33 @@
 import 'package:latlong2/latlong.dart';
 
-class Event {
-  final String id;
-  final String title;
-  final String description;
-  final DateTime date;
-  final String venue;
-  final LatLng location;
-  final double price;
-  final String imageUrl;
+import 'package:freezed_annotation/freezed_annotation.dart';
 
-  Event({
-    required this.id,
-    required this.title,
-    required this.description,
-    required this.date,
-    required this.venue,
-    required this.location,
-    required this.price,
-    required this.imageUrl,
-  });
+part 'event.freezed.dart';
+
+part 'event.g.dart';
+
+@freezed
+abstract class Event with _$Event {
+  const factory Event({
+    required String id,
+    required String title,
+    required String description,
+    required DateTime date,
+    required String venue,
+    required LatLng location,
+    required double price,
+    required String imageUrl,
+  }) = _Event;
+
+  factory Event.fromJson(Map<String, Object?> json) => _$EventFromJson(json);
+
 
   static List<Event> Events = [
     Event(
       id: '1',
       title: 'Music Festival Jakarta',
       description:
-          'Festival musik terbesar di Jakarta dengan artis internasional',
+      'Festival musik terbesar di Jakarta dengan artis internasional',
       date: DateTime.now().add(Duration(days: 7)),
       venue: 'Gelora Bung Karno Stadium',
       location: LatLng(-6.2185, 106.8014),

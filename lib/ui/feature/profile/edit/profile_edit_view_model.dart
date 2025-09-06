@@ -1,5 +1,5 @@
-import 'package:flutter_mvvm/config/core/base_cubit.dart';
-import 'package:flutter_mvvm/ui/feature/profile/edit/profile_edit_state.dart';
+import 'package:park_navigate/config/core/base_cubit.dart';
+import 'package:park_navigate/ui/feature/profile/edit/profile_edit_state.dart';
 
 class ProfileEditViewModel extends BaseCubit<ProfileEditState> {
   ProfileEditViewModel() {

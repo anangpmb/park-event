@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:flutter_mvvm/config/dependencies.dart';
-import 'package:flutter_mvvm/routing/router.dart';
-import 'package:flutter_mvvm/utils/res/colors.dart';
+import 'package:park_navigate/config/dependencies.dart';
+import 'package:park_navigate/routing/router.dart';
+import 'package:park_navigate/utils/res/colors.dart';
 import 'package:provider/provider.dart';
 
 void main() {
