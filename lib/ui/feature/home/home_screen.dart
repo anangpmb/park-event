@@ -24,35 +24,32 @@ class HomeScreen extends StatelessWidget {
 
     final viewModel = context.read<HomeViewModel>();
 
-    return BlocBuilder<HomeViewModel, BaseState>(builder: (context, state) {
-      final successState = state as BaseSuccess<HomeState>;
-      return Scaffold(
-        body: Stack(fit: StackFit.expand, children: [
-          PageView(
-            controller: viewModel.pageController,
-            children: _screens,
-            physics: NeverScrollableScrollPhysics(),
-            onPageChanged: (index) {
-              if(index != 1){
-                context.read<MapViewModel>().onDisappear();
-              }else{
-                context.read<MapViewModel>().onAppear();
-              }
-              //viewModel.setCurrentNavigationItem(index);
-            },
-          ),
-          Positioned(
-            left: 0,
-            right: 0,
-            bottom: 16,
-            child: BottomNavigationHome(
-                currentIndex: successState.data.currentNavigationIndex,
-                onTap: (index) {
-                  viewModel.setCurrentNavigationItem(index);
-                }),
-          ),
-        ]),
-      );
-    });
+    return BlocBuilder<HomeViewModel, BaseState>(
+      builder: (context, state) {
+        if (state is BaseSuccess) {
+          final successState = state as BaseSuccess<HomeState>;
+          return Scaffold(
+            body: Stack(
+              fit: StackFit.expand,
+              children: [
+                _screens[state.data.currentNavigationIndex],
+                Positioned(
+                  left: 0,
+                  right: 0,
+                  bottom: 16,
+                  child: BottomNavigationHome(
+                    currentIndex: successState.data.currentNavigationIndex,
+                    onTap: (index) {
+                      viewModel.setCurrentNavigationItem(index);
+                    },
+                  ),
+                ),
+              ],
+            ),
+          );
+        }
+        return Container();
+      },
+    );
   }
 }

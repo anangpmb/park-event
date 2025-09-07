@@ -30,7 +30,6 @@ class MapViewModel extends BaseCubit<MapState> {
   }
 
   Future<void> _resumeLocation() async {
-    print("jalan lagi");
     await _startListeningLocation();
   }
 

@@ -5,6 +5,7 @@ class Assets {
   static const String animateSuccess = 'assets/animate/success.json';
   static const String iconCamera = 'assets/icon/camera.svg';
   static const String iconChevronRight = 'assets/icon/chevron_right.svg';
+  static const String iconDate = 'assets/icon/date.svg';
   static const String iconEmail = 'assets/icon/email.svg';
   static const String iconGender = 'assets/icon/gender.svg';
   static const String iconGoogle = 'assets/icon/google.svg';

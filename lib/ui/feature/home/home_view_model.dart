@@ -33,11 +33,11 @@ class HomeViewModel extends BaseCubit<HomeState> {
 
   void setCurrentNavigationItem(int currentIndex) {
     try {
-      pageController.animateToPage(
-        currentIndex,
-        duration: const Duration(milliseconds: 300),
-        curve: Curves.easeInOut,
-      );
+      // pageController.animateToPage(
+      //   currentIndex,
+      //   duration: const Duration(milliseconds: 300),
+      //   curve: Curves.easeInOut,
+      // );
       uiState = uiState.copyWith(currentNavigationIndex: currentIndex);
       emitSuccess(uiState);
     }catch (error){

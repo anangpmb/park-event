@@ -16,6 +16,7 @@ import 'package:park_navigate/ui/feature/payment/invoice/payment_invoice_screen.
 import 'package:park_navigate/ui/feature/payment/invoice/payment_invoice_view_model.dart';
 import 'package:park_navigate/ui/feature/payment/summary/payment_summary_screen.dart';
 import 'package:park_navigate/ui/feature/profile/edit/profile_edit_screen.dart';
+import 'package:park_navigate/ui/feature/profile/event/add_event_screen.dart';
 import 'package:park_navigate/ui/feature/profile/ticket/detail/my_ticket_detail_screen.dart';
 import 'package:park_navigate/ui/feature/profile/ticket/list/my_ticket_list_screen.dart';
 import 'package:park_navigate/ui/feature/ticket/event/ticket_event_screen.dart';
@@ -157,6 +158,13 @@ GoRouter router() => GoRouter(
       redirect: _redirect,
       builder: (context, state) {
         return MyTicketListScreen();
+      },
+    ),
+    GoRoute(
+      path: Routes.addEvent,
+      redirect: _redirect,
+      builder: (context, state) {
+        return AddEventScreen();
       },
     ),
     GoRoute(

@@ -58,6 +58,9 @@ class MapScreen extends StatelessWidget {
                         initialCenter:
                             data.userLocation ?? LatLng(-6.2088, 106.8456),
                         initialZoom: 13.0,
+                        initialCameraFit: CameraFit.coordinates(
+                          coordinates: [data.userLocation!, data.event!.location],
+                        ),
                       ),
                       children: [
                         TileLayer(

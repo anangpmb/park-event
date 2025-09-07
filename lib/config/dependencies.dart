@@ -7,6 +7,7 @@ import 'package:park_navigate/ui/feature/home/home_view_model.dart';
 import 'package:park_navigate/ui/feature/map/map_view_model.dart';
 import 'package:park_navigate/ui/feature/payment/invoice/payment_invoice_view_model.dart';
 import 'package:park_navigate/ui/feature/profile/edit/profile_edit_view_model.dart';
+import 'package:park_navigate/ui/feature/profile/event/add_event_view_model.dart';
 import 'package:park_navigate/ui/feature/profile/ticket/list/my_ticket_list_view_model.dart';
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:provider/provider.dart';
@@ -53,6 +54,9 @@ List<SingleChildWidget> get blocProvider {
     ),
     BlocProvider<MapViewModel>(
       create: (context) => MapViewModel(),
+    ),
+    BlocProvider<AddEventViewModel>(
+      create: (context) => AddEventViewModel(),
     ),
   ];
 }

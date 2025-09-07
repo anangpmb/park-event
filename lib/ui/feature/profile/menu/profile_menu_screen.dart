@@ -9,6 +9,7 @@ import 'package:park_navigate/routing/session_cubit.dart';
 import 'package:park_navigate/ui/feature/profile/menu/component/profile_header.dart';
 import 'package:park_navigate/ui/feature/profile/menu/component/profile_menu_item.dart';
 import 'package:park_navigate/utils/res/colors.dart';
+import 'package:park_navigate/utils/res/strings.dart';
 import 'package:park_navigate/utils/widget/item_menu.dart';
 import 'package:go_router/go_router.dart';
 
@@ -18,7 +19,7 @@ class ProfileMenuScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final session = context.read<SessionCubit>();
-    final menus = ProfileMenu.menus;
+    final menus = session.state == Strings.ROLE_USER ? ProfileMenu.menus : ProfileMenu.menusEO;
     final user = User(id: 1, name: "John Doe", email: "john.doe@gmail.com", photo: Assets.imgPhotoProfile, phone: "+62 857374234", gender: "Laki-laki");
     return Scaffold(
       body: Column(
@@ -51,6 +52,8 @@ class ProfileMenuScreen extends StatelessWidget {
                   context.push(Routes.profileEdit, extra: user);
                 }else if (menus[index].title == "Tiket Saya"){
                   context.push(Routes.profileTicket);
+                }else if (menus[index].title == "Submit Event"){
+                  context.push(Routes.addEvent);
                 }else if(menus[index].title == "Keluar"){
                   await session.clearSession();
                   context.go(Routes.login);

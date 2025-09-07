@@ -18,6 +18,7 @@ abstract final class Routes {
   static const profileEdit = '/profile/edit';
   static const profileTicket = '/profile/ticket';
   static const profileTicketDetail = '/profile/ticket/:id';
+  static const addEvent = '/add_event';
 
 // static const booking = '/$bookingRelative';
 // static const bookingRelative = 'booking';
