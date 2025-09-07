@@ -62,7 +62,9 @@ class EventCardVertical extends StatelessWidget {
                     Text(
                       event.title,
                       style: Theme.of(context).textTheme.bodyLarge?.copyWith(
-                        color: Theme.of(context).colorScheme.primary,
+                        color: isDark
+                            ? Colors.white
+                            : Theme.of(context).colorScheme.primary,
                         fontWeight: FontWeight.w500,
                       ),
                     ),

@@ -100,6 +100,10 @@ class MapViewModel extends BaseCubit<MapState> {
       uiState.event!.location,
     ];
 
+    getOptimizedRoute(waypoints);
+  }
+
+  Future<void> getOptimizedRoute(List<LatLng> waypoints) async {
     // recalc route
     List<LatLng> optimizedRoute = await _navigationService.getOptimizedRoute(
       waypoints,
@@ -115,7 +119,7 @@ class MapViewModel extends BaseCubit<MapState> {
     uiState = uiState.copyWith(
       routePoints: optimizedRoute,
       routeInfo:
-          "Distance: ${distance.toStringAsFixed(1)} km\nEstimated time: ${(distance / 40 * 60).toInt()} minutes",
+      "Distance: ${distance.toStringAsFixed(1)} km\nEstimated time: ${(distance / 40 * 60).toInt()} minutes",
     );
     emitSuccess(uiState);
   }
@@ -230,6 +234,23 @@ class MapViewModel extends BaseCubit<MapState> {
 
     double c = 2 * atan2(sqrt(a), sqrt(1 - a));
     return earthRadius * c;
+  }
+
+  void selectEvent(Event event) {
+    uiState = uiState.copyWith(event: event);
+    emitSuccess(uiState);
+
+
+    // build waypoints
+    final List<LatLng> waypoints = [
+      uiState.userLocation!,
+      uiState.event!.location,
+    ];
+    
+    mapController.fitCamera(CameraFit.coordinates(coordinates: waypoints, maxZoom: 14));
+
+    getOptimizedRoute(waypoints);
+
   }
 
   @override
