@@ -1,3 +1,6 @@
+import 'dart:math';
+import 'dart:ui' as ui;
+
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -21,6 +24,8 @@ class EventScreen extends StatelessWidget {
     final events = Event.Events;
     final isDark = Theme.of(context).brightness == Brightness.dark;
     final session = context.read<SessionCubit>();
+
+    final indexBanner = Random().nextInt(2);
     return Scaffold(
       body: CustomScrollView(
         slivers: [
@@ -39,6 +44,9 @@ class EventScreen extends StatelessWidget {
               child: Padding(
                 padding: const EdgeInsets.fromLTRB(16, 0, 16, 20),
                 child: TextField(
+                  style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+                    color : !isDark ? Colors.white : MyColors.text_dark
+                  ),
                   decoration: InputDecoration(
                     hintStyle: TextStyle(color: Colors.white),
                     hintText: 'Cari Event…',
@@ -71,9 +79,25 @@ class EventScreen extends StatelessWidget {
                   children: [
                     // Background (can add parallax)
 
+                    Positioned(
+                      bottom : 0, top:0, left :0, right: 0,
+                        child: ImageFiltered(
+                            imageFilter: ui.ImageFilter.blur(
+                              sigmaX: 6,
+                              sigmaY: 6,
+                              tileMode: TileMode.decal,
+                            ),
+                            child: Image.network(Event.Events[indexBanner].imageUrl, fit: BoxFit.cover,))),
+
+
                     Container(
-                      color: isDark ? Theme.of(context).colorScheme.primary : MyColors.banner_background_light,
+                      color: isDark ? MyColors.text_dark.withAlpha(130) : MyColors.primary_alpha.withAlpha(130),
                     ),
+                    //
+                    // Container(
+                    //   color: isDark ? Theme.of(context).colorScheme.primary : MyColors.banner_background_light,
+                    // ),
+
 
                     Positioned(
                       bottom: 0,

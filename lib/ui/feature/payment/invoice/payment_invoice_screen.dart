@@ -43,7 +43,7 @@ class PaymentInvoiceScreen extends StatelessWidget {
           if (state.data.isLoad) {
             ScaffoldMessenger.of(context).showSnackBar(
               SnackBar(
-                content: Text('Tiket berhasil dibeli!'),
+                content: Text('Tiket berhasil dibeli!', style: Theme.of(context).textTheme.bodyMedium,),
                 backgroundColor: MyColors.primary,
               ),
             );
@@ -100,89 +100,94 @@ class PaymentInvoiceScreen extends StatelessWidget {
               Column(
                 children: [
                   Lottie.asset(Assets.animateSuccess, width: 200, height: 200),
-                  Container(
-                    decoration: BoxDecoration(
-                      borderRadius: BorderRadius.circular(24),
-                      border: Border.all(color: MyColors.outline_park),
-                    ),
-                    child: Padding(
-                      padding: EdgeInsets.all(16),
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        mainAxisSize: MainAxisSize.min,
-                        children: [
-                          Text(
-                            "Detail Pembayaran",
-                            style: Theme.of(context).textTheme.bodyLarge
-                                ?.copyWith(fontWeight: FontWeight.bold),
-                          ),
-                          SizedBox(height: 16),
-                          Text(
-                            "Tiket Konser",
-                            style: Theme.of(context).textTheme.bodyMedium
-                                ?.copyWith(fontWeight: FontWeight.bold),
-                          ),
-                          SizedBox(height: 8),
-                          TextLabelDark(
-                            label: "Tiket ${ticket.category}",
-                            value: ticket.price.toRupiah(),
-                          ),
-                          TextLabelDark(label: "Jumlah", value: "1 Tiket"),
-                          TextLabelDark(label: "Tanggal", value: "14 Sep 2025"),
-                          TextLabelDark(label: "Tempat", value: event.venue),
-                          if (ticket.isParking == true) ...[
-                            SizedBox(height: 8),
-                            Text(
-                              "Tiket Parkir Kendaraan",
-                              style: Theme.of(context).textTheme.bodyMedium
-                                  ?.copyWith(fontWeight: FontWeight.bold),
-                            ),
-                            SizedBox(height: 8),
-                            TextLabelDark(label: "Harga", value: "Rp10.000"),
-                            TextLabelDark(label: "Tanggal", value: "14 Sep 2025"),
-                            TextLabelDark(label: "Tempat", value: event.venue),
-                          ],
-                          SizedBox(height: 16),
-                          DottedLine(
-                            direction: Axis.horizontal,
-                            alignment: WrapAlignment.center,
-                            lineLength: double.infinity,
-                            lineThickness: 2.0,
-                            dashColor: MyColors.divider.withAlpha(100),
-                            dashLength: 8.0,
-                            dashRadius: 0.0,
-                            dashGapLength: 6.0,
-                          ),
-                          SizedBox(height: 8),
-                          TextLabelDark(label: "ID Transaksi", value: "182JD73KL"),
-                          SizedBox(height: 8),
-                          DottedLine(
-                            direction: Axis.horizontal,
-                            alignment: WrapAlignment.center,
-                            lineLength: double.infinity,
-                            lineThickness: 2.0,
-                            dashColor: MyColors.divider.withAlpha(100),
-                            dashLength: 8.0,
-                            dashRadius: 0.0,
-                            dashGapLength: 6.0,
-                          ),
-                          SizedBox(height: 16),
-                          Text(
-                            'Total Pembayaran',
-                            style: Theme.of(context).textTheme.bodyMedium
-                                ?.copyWith(
-                                  fontWeight: FontWeight.w500,
+                  Expanded(
+                    flex: 1,
+                    child: Container(
+                      decoration: BoxDecoration(
+                        borderRadius: BorderRadius.circular(24),
+                        border: Border.all(color: MyColors.outline_park),
+                      ),
+                      child: SingleChildScrollView(
+                        child: Padding(
+                          padding: EdgeInsets.all(16),
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            mainAxisSize: MainAxisSize.min,
+                            children: [
+                              Text(
+                                "Detail Pembayaran",
+                                style: Theme.of(context).textTheme.bodyLarge
+                                    ?.copyWith(fontWeight: FontWeight.bold),
+                              ),
+                              SizedBox(height: 16),
+                              Text(
+                                "Tiket Konser",
+                                style: Theme.of(context).textTheme.bodyMedium
+                                    ?.copyWith(fontWeight: FontWeight.bold),
+                              ),
+                              SizedBox(height: 8),
+                              TextLabelDark(
+                                label: "Tiket ${ticket.category}",
+                                value: ticket.price.toRupiah(),
+                              ),
+                              TextLabelDark(label: "Jumlah", value: "1 Tiket"),
+                              TextLabelDark(label: "Tanggal", value: "14 Sep 2025"),
+                              TextLabelDark(label: "Tempat", value: event.venue),
+                              if (ticket.isParking == true) ...[
+                                SizedBox(height: 8),
+                                Text(
+                                  "Tiket Parkir Kendaraan",
+                                  style: Theme.of(context).textTheme.bodyMedium
+                                      ?.copyWith(fontWeight: FontWeight.bold),
                                 ),
+                                SizedBox(height: 8),
+                                TextLabelDark(label: "Harga", value: "Rp10.000"),
+                                TextLabelDark(label: "Tanggal", value: "14 Sep 2025"),
+                                TextLabelDark(label: "Tempat", value: event.venue),
+                              ],
+                              SizedBox(height: 16),
+                              DottedLine(
+                                direction: Axis.horizontal,
+                                alignment: WrapAlignment.center,
+                                lineLength: double.infinity,
+                                lineThickness: 2.0,
+                                dashColor: MyColors.divider.withAlpha(100),
+                                dashLength: 8.0,
+                                dashRadius: 0.0,
+                                dashGapLength: 6.0,
+                              ),
+                              SizedBox(height: 8),
+                              TextLabelDark(label: "ID Transaksi", value: "182JD73KL"),
+                              SizedBox(height: 8),
+                              DottedLine(
+                                direction: Axis.horizontal,
+                                alignment: WrapAlignment.center,
+                                lineLength: double.infinity,
+                                lineThickness: 2.0,
+                                dashColor: MyColors.divider.withAlpha(100),
+                                dashLength: 8.0,
+                                dashRadius: 0.0,
+                                dashGapLength: 6.0,
+                              ),
+                              SizedBox(height: 16),
+                              Text(
+                                'Total Pembayaran',
+                                style: Theme.of(context).textTheme.bodyMedium
+                                    ?.copyWith(
+                                      fontWeight: FontWeight.w500,
+                                    ),
+                              ),
+                              SizedBox(height: 8),
+                              Text(
+                                (ticket.price + parkingFee).toRupiah(),
+                                style: Theme.of(context).textTheme.bodyLarge
+                                    ?.copyWith(
+                                      fontWeight: FontWeight.bold,
+                                    ),
+                              ),
+                            ],
                           ),
-                          SizedBox(height: 8),
-                          Text(
-                            (ticket.price + parkingFee).toRupiah(),
-                            style: Theme.of(context).textTheme.bodyLarge
-                                ?.copyWith(
-                                  fontWeight: FontWeight.bold,
-                                ),
-                          ),
-                        ],
+                        ),
                       ),
                     ),
                   ),

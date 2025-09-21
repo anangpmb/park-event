@@ -12,6 +12,7 @@ abstract class MapState with _$MapState {
   LatLng? userLocation,
   required List<LatLng> routePoints,
   required bool isLoading,
+  required bool isShowOptions,
   required String routeInfo,
     Event? event,
   }) = _MapState;

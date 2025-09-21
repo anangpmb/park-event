@@ -1,9 +1,11 @@
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:flutter_svg/svg.dart';
 import 'package:park_navigate/config/core/base_state.dart';
 import 'package:park_navigate/domain/models/event/event.dart';
 import 'package:park_navigate/domain/models/ticket/ticket.dart';
+import 'package:park_navigate/generated/assets.dart';
 import 'package:park_navigate/routing/routes.dart';
 import 'package:park_navigate/ui/feature/event/detail/event_detail_state.dart';
 import 'package:park_navigate/ui/feature/event/detail/event_detail_view_model.dart';
@@ -24,43 +26,45 @@ class EventDetailScreen extends StatelessWidget {
     return Scaffold(
       body: Container(
         child: BlocBuilder<EventDetailViewModel, BaseState>(
-            builder: (context, state) {
-          final successState = state as BaseSuccess<EventDetailState>;
-          return Stack(
-            children: [
-              CustomScrollView(
-                controller: _scrollController,
-                slivers: [
-                  SliverAppBar(
-                    leading: InkWell(
+          builder: (context, state) {
+            final successState = state as BaseSuccess<EventDetailState>;
+            return Stack(
+              children: [
+                CustomScrollView(
+                  controller: _scrollController,
+                  slivers: [
+                    SliverAppBar(
+                      leading: InkWell(
                         onTap: () {
                           context.pop();
                         },
-                        child: Icon(
-                          Icons.arrow_back,
-                          color: Colors.white,
-                        )),
-                    expandedHeight: 550,
-                    floating: false,
-                    pinned: true,
-                    elevation: 0,
-                    backgroundColor: Theme.of(context).colorScheme.primary,
-                    flexibleSpace: FlexibleSpaceBar(
-                      background: _buildHeader(context),
+                        child: Icon(Icons.arrow_back, color: Colors.white),
+                      ),
+                      expandedHeight: 550,
+                      floating: false,
+                      pinned: true,
+                      elevation: 0,
+                      backgroundColor: Theme.of(context).colorScheme.primary,
+                      flexibleSpace: FlexibleSpaceBar(
+                        background: _buildHeader(context),
+                      ),
+                      collapsedHeight: 60,
                     ),
-                    collapsedHeight: 60,
-                  ),
-                  SliverToBoxAdapter(
-                    child: _buildMainContent(
-                        context, successState.data.selectedTab, (int index) {
-                      viewModel.setSelectedTab(index);
-                    }),
-                  ),
-                ],
-              ),
-            ],
-          );
-        }),
+                    SliverToBoxAdapter(
+                      child: _buildMainContent(
+                        context,
+                        successState.data.selectedTab,
+                        (int index) {
+                          viewModel.setSelectedTab(index);
+                        },
+                      ),
+                    ),
+                  ],
+                ),
+              ],
+            );
+          },
+        ),
       ),
     );
   }
@@ -78,9 +82,7 @@ class EventDetailScreen extends StatelessWidget {
                 height: 300,
                 decoration: BoxDecoration(
                   image: DecorationImage(
-                    image: NetworkImage(
-                      event.imageUrl,
-                    ),
+                    image: NetworkImage(event.imageUrl),
                     fit: BoxFit.cover,
                   ),
                 ),
@@ -88,7 +90,7 @@ class EventDetailScreen extends StatelessWidget {
             ],
           ),
         ),
-        Positioned.fill(top: 280, child: _buildEventDetail(context))
+        Positioned.fill(top: 280, child: _buildEventDetail(context)),
       ],
     );
   }
@@ -105,29 +107,29 @@ class EventDetailScreen extends StatelessWidget {
         children: [
           Text(
             DateUtil().setFormatDate(date, "MMM"),
-            style: TextStyle(
-              color: Colors.white,
-              fontSize: 12,
-            ),
+            style: TextStyle(color: Colors.white, fontSize: 12),
           ),
           SizedBox(height: 4),
-          Text(DateUtil().setFormatDate(date, "dd"),
-              style: Theme.of(context).textTheme.headlineLarge?.copyWith(
-                    color: Colors.white,
-                    fontWeight: FontWeight.bold,
-                    height: 1,
-                  )),
+          Text(
+            DateUtil().setFormatDate(date, "dd"),
+            style: Theme.of(context).textTheme.headlineLarge?.copyWith(
+              color: Colors.white,
+              fontWeight: FontWeight.bold,
+              height: 1,
+            ),
+          ),
         ],
       ),
     );
   }
 
   Widget _buildMainContent(
-      BuildContext context, int selectedTab, Function(int) onTap) {
+    BuildContext context,
+    int selectedTab,
+    Function(int) onTap,
+  ) {
     return Container(
-      decoration: BoxDecoration(
-        color: Theme.of(context).colorScheme.primary,
-      ),
+      decoration: BoxDecoration(color: Theme.of(context).colorScheme.primary),
       padding: EdgeInsets.all(25),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -141,11 +143,15 @@ class EventDetailScreen extends StatelessWidget {
   }
 
   Widget _buildTabs(
-      BuildContext context, int selectedTab, Function(int) onTap) {
+    BuildContext context,
+    int selectedTab,
+    Function(int) onTap,
+  ) {
     return Container(
       decoration: BoxDecoration(
-          color: Colors.white.withAlpha(70),
-          borderRadius: BorderRadius.circular(100)),
+        color: Colors.white.withAlpha(70),
+        borderRadius: BorderRadius.circular(100),
+      ),
       child: Padding(
         padding: const EdgeInsets.symmetric(horizontal: 4.0, vertical: 4),
         child: Row(
@@ -160,8 +166,13 @@ class EventDetailScreen extends StatelessWidget {
     );
   }
 
-  Widget _buildTab(BuildContext context, String title, int index,
-      int selectedTab, Function(int) onTap) {
+  Widget _buildTab(
+    BuildContext context,
+    String title,
+    int index,
+    int selectedTab,
+    Function(int) onTap,
+  ) {
     bool isActive = selectedTab == index;
     return GestureDetector(
       onTap: () {
@@ -177,8 +188,9 @@ class EventDetailScreen extends StatelessWidget {
         child: Text(
           title,
           style: TextStyle(
-            color:
-                isActive ? Theme.of(context).colorScheme.primary : Colors.white,
+            color: isActive
+                ? Theme.of(context).colorScheme.primary
+                : Colors.white,
             fontWeight: FontWeight.w500,
           ),
         ),
@@ -197,11 +209,7 @@ class EventDetailScreen extends StatelessWidget {
   Widget _buildDescriptionTab() {
     return Text(
       'Bandung Indie Fest adalah perayaan musik indie terbesar di kota kembang yang menghadirkan deretan band dan musisi indie ternama dari seluruh Indonesia. Nikmati suasana konser yang hangat namun penuh energi, lengkap dengan tata panggung artistik, pencahayaan dramatis, dan area kuliner lokal yang siap memanjakan lidah. Rasakan getaran musik akustik, folk, hingga rock alternatif di satu panggung yang akan membuat Minggu Anda tak terlupakan.\n\n14 September 2025 | 19:00 - 23:00 WIB',
-      style: TextStyle(
-        height: 1.6,
-        color: Colors.white,
-        fontSize: 15,
-      ),
+      style: TextStyle(height: 1.6, color: Colors.white, fontSize: 15),
     );
   }
 
@@ -212,22 +220,22 @@ class EventDetailScreen extends StatelessWidget {
       shrinkWrap: true,
       itemCount: tickets.length,
       itemBuilder: (context, index) {
-        return _buildTicketType(
-            context, tickets[index]);
+        return _buildTicketType(context, tickets[index]);
       },
     );
   }
 
-  Widget _buildTicketType(
-      BuildContext context, Ticket ticket) {
+  Widget _buildTicketType(BuildContext context, Ticket ticket) {
     return Padding(
       padding: const EdgeInsets.symmetric(vertical: 8.0),
       child: Container(
         decoration: BoxDecoration(
-            color: Colors.white.withAlpha(50),
-            borderRadius: BorderRadius.circular(20),
-            border: BoxBorder.fromBorderSide(
-                BorderSide(color: Colors.white.withAlpha(100), width: 1))),
+          color: Colors.white.withAlpha(50),
+          borderRadius: BorderRadius.circular(20),
+          border: BoxBorder.fromBorderSide(
+            BorderSide(color: Colors.white.withAlpha(100), width: 1),
+          ),
+        ),
         padding: EdgeInsets.all(20),
         child: Row(
           mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -265,7 +273,10 @@ class EventDetailScreen extends StatelessWidget {
             ElevatedButton(
               onPressed: () {
                 // Handle ticket purchase
-                context.push(Routes.ticketEvent.replaceAll(":id", ticket.id.toString()), extra: event);
+                context.push(
+                  Routes.ticketEvent.replaceAll(":id", ticket.id.toString()),
+                  extra: event,
+                );
               },
               style: ElevatedButton.styleFrom(
                 backgroundColor: Colors.white,
@@ -275,11 +286,24 @@ class EventDetailScreen extends StatelessWidget {
                 ),
                 padding: EdgeInsets.symmetric(horizontal: 20, vertical: 8),
               ),
-              child: Text(
-                'Beli Tiket',
-                style: TextStyle(
-                    fontWeight: FontWeight.w500,
-                    color: Theme.of(context).colorScheme.primary),
+              child: Row(
+                children: [
+                  SvgPicture.asset(
+                    Assets.iconCoupon,
+                    colorFilter: ColorFilter.mode(
+                      Theme.of(context).colorScheme.primary,
+                      BlendMode.srcIn,
+                    ),
+                  ),
+                  SizedBox(width: 8,),
+                  Text(
+                    'Beli',
+                    style: TextStyle(
+                      fontWeight: FontWeight.w500,
+                      color: Theme.of(context).colorScheme.primary,
+                    ),
+                  ),
+                ],
               ),
             ),
           ],
@@ -310,11 +334,11 @@ class EventDetailScreen extends StatelessWidget {
                   children: [
                     Text(
                       event.title,
-                      style: Theme.of(context)
-                          .textTheme
-                          .headlineSmall
+                      style: Theme.of(context).textTheme.headlineSmall
                           ?.copyWith(
-                              color: Colors.white, fontWeight: FontWeight.bold),
+                            color: Colors.white,
+                            fontWeight: FontWeight.bold,
+                          ),
                     ),
                     Row(
                       children: [

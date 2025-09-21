@@ -1,3 +1,5 @@
+import 'dart:ffi';
+
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:park_navigate/domain/models/event/event.dart';
@@ -8,10 +10,15 @@ import 'package:flutter_svg/svg.dart';
 
 class EventCardHorizontal extends StatelessWidget {
   final Event event;
+  final bool isSelected;
   final VoidCallback onClick;
 
-  EventCardHorizontal({Key? key, required this.event, required this.onClick})
-    : super(key: key);
+  EventCardHorizontal({
+    Key? key,
+    required this.event,
+    required this.onClick,
+    this.isSelected = false,
+  }) : super(key: key);
 
   @override
   Widget build(BuildContext context) {
@@ -25,12 +32,13 @@ class EventCardHorizontal extends StatelessWidget {
           onTap: onClick,
           child: Container(
             decoration: BoxDecoration(
+              color: Theme.of(context).scaffoldBackgroundColor,
               borderRadius: BorderRadius.circular(20),
               border: Border.all(
-                color: isDark
+                color: isSelected ? MyColors.blue_light : isDark
                     ? Theme.of(context).colorScheme.primary
                     : Colors.grey.withAlpha(50),
-                width: 1,
+                width: isSelected ? 4 : 1,
               ),
             ),
             child: Column(

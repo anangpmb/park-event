@@ -25,7 +25,7 @@ class NavigationService {
       final String url =
           '$osrmBaseUrl/route/v1/driving/'
           '${start.longitude},${start.latitude};${end.longitude},${end.latitude}'
-          '?overview=full&geometries=geojson&steps=true';
+          '?overview=full&geometries=geojson&steps=true&alternatives=3';
 
       final response = await http.get(Uri.parse(url));
 

@@ -73,30 +73,6 @@ class TicketParkScreen extends StatelessWidget {
                         flex: 1,
                         child: ElevatedButton(
                           onPressed: () async {
-                            context.push(Routes.ticketParkBuy.replaceAll(":id", ticket.id.toString()), extra: event);
-                          },
-                          style: ElevatedButton.styleFrom(
-                            backgroundColor:
-                                MyColors.button_park_positive.withAlpha(200),
-                            foregroundColor: Colors.white,
-                            shape: RoundedRectangleBorder(
-                              borderRadius: BorderRadius.circular(12),
-                            ),
-                          ),
-                          child: Text(
-                            'Iya',
-                            style: TextStyle(
-                                fontSize: 16, fontWeight: FontWeight.w600),
-                          ),
-                        ),
-                      ),
-                      SizedBox(
-                        width: 16,
-                      ),
-                      Expanded(
-                        flex: 1,
-                        child: ElevatedButton(
-                          onPressed: () async {
                             Ticket existingTicket = ticket;
                             existingTicket = ticket.copyWith(isParking: false);
                             context.push(
@@ -118,6 +94,31 @@ class TicketParkScreen extends StatelessWidget {
                           ),
                         ),
                       ),
+                      SizedBox(
+                        width: 16,
+                      ),
+                      Expanded(
+                        flex: 1,
+                        child: ElevatedButton(
+                          onPressed: () async {
+                            context.push(Routes.ticketParkBuy.replaceAll(":id", ticket.id.toString()), extra: event);
+                          },
+                          style: ElevatedButton.styleFrom(
+                            backgroundColor:
+                            MyColors.button_park_positive.withAlpha(200),
+                            foregroundColor: Colors.white,
+                            shape: RoundedRectangleBorder(
+                              borderRadius: BorderRadius.circular(12),
+                            ),
+                          ),
+                          child: Text(
+                            'Iya',
+                            style: TextStyle(
+                                fontSize: 16, fontWeight: FontWeight.w600),
+                          ),
+                        ),
+                      ),
+
                     ],
                   )
                 ],

@@ -12,6 +12,19 @@ import 'package:geolocator/geolocator.dart';
 class MapViewModel extends BaseCubit<MapState> {
   MapViewModel() {
     load();
+    mapController.mapEventStream.listen((event) {
+      if (event.source == MapEventSource.dragEnd){
+        uiState = uiState.copyWith(
+          isShowOptions: true
+        );
+        emitSuccess(uiState);
+      }else if (event.source == MapEventSource.onDrag){
+        uiState = uiState.copyWith(
+            isShowOptions: false
+        );
+        emitSuccess(uiState);
+      }
+    });
     _startListeningLocation();
   }
 
@@ -37,7 +50,12 @@ class MapViewModel extends BaseCubit<MapState> {
     _positionSub?.pause();
   }
 
-  MapState uiState = MapState(routePoints: [], isLoading: true, routeInfo: '');
+  MapState uiState = MapState(
+    routePoints: [],
+    isLoading: true,
+    routeInfo: '',
+    isShowOptions: true,
+  );
   final NavigationService _navigationService = NavigationService();
 
   Future<void> load() async {
@@ -119,7 +137,7 @@ class MapViewModel extends BaseCubit<MapState> {
     uiState = uiState.copyWith(
       routePoints: optimizedRoute,
       routeInfo:
-      "Distance: ${distance.toStringAsFixed(1)} km\nEstimated time: ${(distance / 40 * 60).toInt()} minutes",
+          "Distance: ${distance.toStringAsFixed(1)} km\nEstimated time: ${(distance / 40 * 60).toInt()} minutes",
     );
     emitSuccess(uiState);
   }
@@ -240,17 +258,17 @@ class MapViewModel extends BaseCubit<MapState> {
     uiState = uiState.copyWith(event: event);
     emitSuccess(uiState);
 
-
     // build waypoints
     final List<LatLng> waypoints = [
       uiState.userLocation!,
       uiState.event!.location,
     ];
-    
-    mapController.fitCamera(CameraFit.coordinates(coordinates: waypoints, maxZoom: 14));
+
+    mapController.fitCamera(
+      CameraFit.coordinates(coordinates: waypoints, maxZoom: 14),
+    );
 
     getOptimizedRoute(waypoints);
-
   }
 
   @override

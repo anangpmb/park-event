@@ -5,6 +5,8 @@ class Assets {
   static const String animateSuccess = 'assets/animate/success.json';
   static const String iconCamera = 'assets/icon/camera.svg';
   static const String iconChevronRight = 'assets/icon/chevron_right.svg';
+  static const String iconConcertMarker = 'assets/icon/concert_marker.svg';
+  static const String iconCoupon = 'assets/icon/coupon.svg';
   static const String iconDate = 'assets/icon/date.svg';
   static const String iconEmail = 'assets/icon/email.svg';
   static const String iconGender = 'assets/icon/gender.svg';
@@ -17,6 +19,7 @@ class Assets {
   static const String iconProfile = 'assets/icon/profile.svg';
   static const String iconTelephone = 'assets/icon/telephone.svg';
   static const String iconTicket = 'assets/icon/ticket.svg';
+  static const String iconUserMarker = 'assets/icon/user_marker.svg';
   static const String iconVisibilityOff = 'assets/icon/visibility_off.svg';
   static const String iconVisibilityOn = 'assets/icon/visibility_on.svg';
   static const String imgBannerCloud = 'assets/img/banner_cloud.svg';
