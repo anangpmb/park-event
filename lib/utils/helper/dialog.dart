@@ -1,8 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:park_navigate/domain/models/event/event.dart';
+import 'package:park_navigate/generated/assets.dart';
 import 'package:park_navigate/utils/helper/date.dart';
 import 'package:park_navigate/utils/res/colors.dart';
 import 'package:park_navigate/utils/res/strings.dart';
+import 'package:pretty_qr_code/pretty_qr_code.dart';
 
 class CustomDialog {
   Future<String?> showRoleSelectionDialog(
@@ -80,6 +82,51 @@ class CustomDialog {
             TextButton(
               onPressed: () => Navigator.of(context).pop(),
               child: const Text('Cancel'),
+            ),
+          ],
+        );
+      },
+    );
+  }
+
+
+  Future<String?> showEventBarcode(
+      BuildContext context,
+      Event event,
+      ) {
+
+    return showDialog<String>(
+      context: context,
+      barrierDismissible: true,
+      builder: (BuildContext context) {
+        final isDark = Theme.of(context).brightness == Brightness.dark;
+        return AlertDialog(
+          title: Text(event.title),
+          content: SizedBox(
+            width: double.maxFinite,
+            child:  Container(
+              decoration: BoxDecoration(
+                borderRadius: BorderRadius.circular(16)
+              ),
+              height: 220,
+              child: Center(
+                child: PrettyQrView.data(
+                  data: event.title,
+                  decoration: PrettyQrDecoration(
+                    background: isDark ? Colors.white : Colors.transparent,
+                    image: PrettyQrDecorationImage(
+                      image: AssetImage(Assets.imgHomeOrnamentMusic),
+                    ),
+                    quietZone: PrettyQrQuietZone.standart,
+                  ),
+                ),
+              ),
+            ),
+          ),
+          actions: [
+            TextButton(
+              onPressed: () => Navigator.of(context).pop(),
+              child: const Text('Close'),
             ),
           ],
         );

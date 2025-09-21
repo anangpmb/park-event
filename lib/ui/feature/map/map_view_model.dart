@@ -1,6 +1,7 @@
 import 'dart:async';
 import 'dart:math';
 
+import 'package:flutter_compass/flutter_compass.dart';
 import 'package:flutter_map/flutter_map.dart';
 import 'package:park_navigate/config/core/base_cubit.dart';
 import 'package:park_navigate/data/services/location/navigation_service.dart';
@@ -8,20 +9,17 @@ import 'package:park_navigate/domain/models/event/event.dart';
 import 'package:park_navigate/ui/feature/map/map_state.dart';
 import 'package:latlong2/latlong.dart';
 import 'package:geolocator/geolocator.dart';
+import 'package:url_launcher/url_launcher.dart';
 
 class MapViewModel extends BaseCubit<MapState> {
   MapViewModel() {
     load();
     mapController.mapEventStream.listen((event) {
-      if (event.source == MapEventSource.dragEnd){
-        uiState = uiState.copyWith(
-          isShowOptions: true
-        );
+      if (event.source == MapEventSource.dragEnd) {
+        uiState = uiState.copyWith(isShowOptions: true);
         emitSuccess(uiState);
-      }else if (event.source == MapEventSource.onDrag){
-        uiState = uiState.copyWith(
-            isShowOptions: false
-        );
+      } else if (event.source == MapEventSource.onDrag) {
+        uiState = uiState.copyWith(isShowOptions: false);
         emitSuccess(uiState);
       }
     });
@@ -30,6 +28,9 @@ class MapViewModel extends BaseCubit<MapState> {
 
   MapController mapController = MapController();
   StreamSubscription<Position>? _positionSub;
+  StreamSubscription<CompassEvent>? _compassSub;
+  double _bearing = 0; // degrees
+  bool _autoFollow = false;
 
   // Call when screen becomes visible
   Future<void> onAppear() async {
@@ -96,11 +97,22 @@ class MapViewModel extends BaseCubit<MapState> {
     );
 
     _positionSub?.cancel();
-    _positionSub = Geolocator.getPositionStream(locationSettings: settings)
-        .listen((pos) {
-          LatLng position = LatLng(pos.latitude, pos.longitude);
-          _handleNewPosition(position);
-        });
+    _positionSub = Geolocator.getPositionStream(locationSettings: settings).listen((
+      pos,
+    ) {
+      LatLng position = LatLng(pos.latitude, pos.longitude);
+      // if (_autoFollow && uiState.userLocation != null) {
+      //   mapController.move(uiState.userLocation!, 17); // keep camera on user
+      // }
+      _handleNewPosition(position);
+    });
+
+    // _compassSub = FlutterCompass.events!.listen((e) {
+    //   _bearing = e.heading ?? 0;
+    //   if (_autoFollow) {
+    //     mapController.rotate(-_bearing * (3.1415926535 / 180.0)); // radians, negative to align
+    //   }
+    // });
 
     if (uiState.userLocation != null) {
       _handleNewPosition(uiState.userLocation!);
@@ -271,9 +283,29 @@ class MapViewModel extends BaseCubit<MapState> {
     getOptimizedRoute(waypoints);
   }
 
+  Future<void> navigateToGoogleMaps(double destLat, double destLng) async {
+    final Uri googleMapsUrl = Uri.parse(
+      'google.navigation:q=$destLat,$destLng&mode=d',
+    );
+
+    if (await canLaunchUrl(googleMapsUrl)) {
+      await launchUrl(googleMapsUrl, mode: LaunchMode.externalApplication);
+    } else {
+      final Uri googleUrl = Uri.parse(
+        'https://www.google.com/maps/search/?api=1&query=$destLat,$destLng',
+      );
+      if (await canLaunchUrl(googleUrl)) {
+        await launchUrl(googleUrl, mode: LaunchMode.externalApplication);
+      } else {
+        throw 'Could not launch $googleUrl';
+      }
+    }
+  }
+
   @override
   Future<void> close() {
     _positionSub?.cancel();
+    _compassSub?.cancel();
     return super.close();
   }
 }

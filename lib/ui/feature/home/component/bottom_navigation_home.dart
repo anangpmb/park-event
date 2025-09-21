@@ -37,6 +37,7 @@ class BottomNavigationHome extends StatelessWidget {
             HomeNavigationItem value = entry.value;
             return Flexible(
               flex: 1,
+              fit: FlexFit.tight,
               child: InkWell(
                 onTap: (){
                   onTap(index);
@@ -63,6 +64,7 @@ class BottomNavigationHome extends StatelessWidget {
         child: Padding(
           padding: EdgeInsets.symmetric(horizontal: 8.0, vertical: 8),
           child: Row(
+            crossAxisAlignment: CrossAxisAlignment.center,
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
               SvgPicture.asset(
@@ -79,7 +81,7 @@ class BottomNavigationHome extends StatelessWidget {
                   flex: 1,
                   child: Text(
                     item.label!,
-                    style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+                    style: Theme.of(context).textTheme.bodySmall?.copyWith(
                         color: color),
                   ),
                 ),

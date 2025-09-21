@@ -126,25 +126,30 @@ class MapScreen extends StatelessWidget {
                                         if (data.event != null)
                                           Marker(
                                             point: data.event!.location,
-                                            child: Container(
-                                              decoration: BoxDecoration(
-                                                color: Colors.red,
-                                                shape: BoxShape.circle,
-                                                border: Border.all(
-                                                  color: Colors.white,
-                                                  width: 2,
+                                            child: InkWell(
+                                              onTap: (){
+                                                CustomDialog().showEventBarcode(context, data.event!);
+                                              },
+                                              child: Container(
+                                                decoration: BoxDecoration(
+                                                  color: Colors.red,
+                                                  shape: BoxShape.circle,
+                                                  border: Border.all(
+                                                    color: Colors.white,
+                                                    width: 2,
+                                                  ),
                                                 ),
-                                              ),
-                                              child: Padding(
-                                                padding: const EdgeInsets.all(
-                                                  4.0,
-                                                ),
-                                                child: SvgPicture.asset(
-                                                  Assets.iconConcertMarker,
-                                                  width: 20,
-                                                  colorFilter: ColorFilter.mode(
-                                                    Colors.white,
-                                                    BlendMode.srcIn,
+                                                child: Padding(
+                                                  padding: const EdgeInsets.all(
+                                                    4.0,
+                                                  ),
+                                                  child: SvgPicture.asset(
+                                                    Assets.iconConcertMarker,
+                                                    width: 20,
+                                                    colorFilter: ColorFilter.mode(
+                                                      Colors.white,
+                                                      BlendMode.srcIn,
+                                                    ),
                                                   ),
                                                 ),
                                               ),
@@ -155,77 +160,111 @@ class MapScreen extends StatelessWidget {
                                   ],
                                 ),
                         ),
-                        // Positioned(
-                        //   top: 16,
-                        //   right: 16,
-                        //   left: 16,
-                        //   child: InkWell(
-                        //     onTap: () {
-                        //       CustomDialog().showMyEventList(context, (event) {
-                        //         viewModel.selectEvent(event);
-                        //         context.pop();
-                        //       });
-                        //     },
-                        //     child: Container(
-                        //       decoration: BoxDecoration(
-                        //         borderRadius: BorderRadius.circular(150),
-                        //         color: isDark
-                        //             ? MyColors.primary.withAlpha(200)
-                        //             : MyColors.primary_light.withAlpha(150),
-                        //       ),
-                        //       child: Padding(
-                        //         padding: const EdgeInsets.symmetric(
-                        //           horizontal: 8.0,
-                        //           vertical: 4,
-                        //         ),
-                        //         child: Row(
-                        //           children: [
-                        //             Expanded(
-                        //               flex: 1,
-                        //               child: Padding(
-                        //                 padding: const EdgeInsets.all(8.0),
-                        //                 child: Text(
-                        //                   "${data.event?.title}",
-                        //                   style: Theme.of(context)
-                        //                       .textTheme
-                        //                       .bodyMedium
-                        //                       ?.copyWith(
-                        //                         fontWeight: FontWeight.bold,
-                        //                       ),
-                        //                 ),
-                        //               ),
-                        //             ),
-                        //             Icon(Icons.arrow_drop_down),
-                        //           ],
-                        //         ),
-                        //       ),
+                        Positioned(
+                          top: 16,
+                          right: 16,
+                          left: 16,
+                          child: InkWell(
+                            onTap: () {
+                              CustomDialog().showMyEventList(context, (event) {
+                                viewModel.selectEvent(event);
+                                context.pop();
+                              });
+                            },
+                            child: Container(
+                              decoration: BoxDecoration(
+                                borderRadius: BorderRadius.circular(150),
+                                color: isDark
+                                    ? MyColors.primary.withAlpha(200)
+                                    : MyColors.primary_light.withAlpha(150),
+                              ),
+                              child: Padding(
+                                padding: const EdgeInsets.symmetric(
+                                  horizontal: 8.0,
+                                  vertical: 4,
+                                ),
+                                child: Row(
+                                  children: [
+                                    Expanded(
+                                      flex: 1,
+                                      child: Padding(
+                                        padding: const EdgeInsets.all(8.0),
+                                        child: Text(
+                                          "${data.event?.title}",
+                                          style: Theme.of(context)
+                                              .textTheme
+                                              .bodyMedium
+                                              ?.copyWith(
+                                                fontWeight: FontWeight.bold,
+                                              ),
+                                        ),
+                                      ),
+                                    ),
+                                    Icon(Icons.arrow_drop_down),
+                                  ],
+                                ),
+                              ),
+                            ),
+                          ),
+                        ),
+
+                        // AnimatedPositioned(
+                        //   duration: const Duration(seconds: 1),
+                        //   curve: Curves.easeInOut,
+                        //   left: 0,
+                        //   right: 0,
+                        //   bottom: data.isShowOptions ? 80 : -294,
+                        //   child: Container(
+                        //     height: 294,
+                        //     width: double.infinity,
+                        //     child: ListView.builder(
+                        //       shrinkWrap: true,
+                        //       scrollDirection: Axis.horizontal,
+                        //       padding: EdgeInsets.fromLTRB(8, 16, 8, 0),
+                        //       itemCount: events.length,
+                        //       itemBuilder: (context, index) {
+                        //         final event = events[index];
+                        //         return EventCardHorizontal(
+                        //           isSelected: event.id == data.event!.id,
+                        //           event: event,
+                        //           onClick: () {
+                        //             viewModel.selectEvent(event);
+                        //           },
+                        //         );
+                        //       },
                         //     ),
                         //   ),
                         // ),
                         AnimatedPositioned(
                           duration: const Duration(seconds: 1),
-                          curve: Curves.easeInOut,
-                          left: 0,
-                          right: 0,
-                          bottom: data.isShowOptions ? 80 : -294,
-                          child: Container(
-                            height: 294,
-                            width: double.infinity,
-                            child: ListView.builder(
-                              shrinkWrap: true,
-                              scrollDirection: Axis.horizontal,
-                              padding: EdgeInsets.fromLTRB(8, 16, 8, 0),
-                              itemCount: events.length,
-                              itemBuilder: (context, index) {
-                                final event = events[index];
-                                return EventCardHorizontal(
-                                  isSelected: event.id == data.event!.id,
-                                  event: event,
-                                  onClick: () {
-                                    viewModel.selectEvent(event);
-                                  },
-                                );
-                              },
+                            curve: Curves.easeInOut,
+                            right: 24,
+                            bottom: data.isShowOptions ? 96 : -120,
+                          child: InkWell(
+                            onTap: () {
+                              viewModel.navigateToGoogleMaps(
+                                data.event!.location.latitude,
+                                data.event!.location.longitude,
+                              );
+                            },
+                            child: Container(
+                              width: 64,
+                              height: 64,
+                              decoration: BoxDecoration(
+                                shape: BoxShape.circle,
+                                color: MyColors.primary
+                              ),
+                              child: Padding(
+                                padding: const EdgeInsets.all(6.0),
+                                child: SvgPicture.asset(
+                                  Assets.iconDirection,
+                                  colorFilter: ColorFilter.mode(
+                                    Colors.white,
+                                    BlendMode.srcIn,
+                                  ),
+                                  fit: BoxFit.scaleDown,
+                                ),
+                              ),
                             ),
                           ),
                         ),

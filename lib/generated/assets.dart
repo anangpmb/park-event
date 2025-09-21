@@ -8,6 +8,7 @@ class Assets {
   static const String iconConcertMarker = 'assets/icon/concert_marker.svg';
   static const String iconCoupon = 'assets/icon/coupon.svg';
   static const String iconDate = 'assets/icon/date.svg';
+  static const String iconDirection = 'assets/icon/direction.svg';
   static const String iconEmail = 'assets/icon/email.svg';
   static const String iconGender = 'assets/icon/gender.svg';
   static const String iconGoogle = 'assets/icon/google.svg';
