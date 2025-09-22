@@ -188,12 +188,11 @@ GoRouter router() => GoRouter(
 // From https://github.com/flutter/packages/blob/main/packages/go_router/example/lib/redirection.dart
 Future<String?> _redirect(BuildContext context, GoRouterState state) async {
   // if the user is not logged in, they need to login
-  final session = context.read<SessionCubit>();
-  await session.checkSession();
+  final session = Provider.of<SessionCubit>(context, listen: false);
+  final loggedIn = session.state != null;
 
-  final bool loggedIn = session.state != null;
   final bool loggingIn = state.matchedLocation == Routes.login;
-  print("apakah login $loggedIn");
+  print("apakah login ${state.matchedLocation}");
   if (!loggedIn) {
     return Routes.login;
   }

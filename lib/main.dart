@@ -6,6 +6,7 @@ import 'package:park_navigate/utils/res/colors.dart';
 import 'package:provider/provider.dart';
 
 void main() {
+  WidgetsFlutterBinding.ensureInitialized(); // <—
   runApp(MultiProvider(
       providers: providersRemote,
       child: MultiBlocProvider(providers: blocProvider, child: MyApp())));

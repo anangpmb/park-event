@@ -52,9 +52,7 @@ List<SingleChildWidget> get blocProvider {
     BlocProvider<MyTicketListViewModel>(
       create: (context) => MyTicketListViewModel(),
     ),
-    BlocProvider<MapViewModel>(
-      create: (context) => MapViewModel(),
-    ),
+
     BlocProvider<AddEventViewModel>(
       create: (context) => AddEventViewModel(),
     ),

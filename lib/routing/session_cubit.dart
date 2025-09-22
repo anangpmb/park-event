@@ -9,10 +9,15 @@ class SessionCubit extends Cubit<String?> {
   static const String roleKey = 'role';
 
   Future<void> checkSession() async {
-    final token = await _secureStorage.read(key: roleKey);
-    if (token != null) {
-      emit(token);
-    } else {
+    try {
+      final token = await _secureStorage.read(key: roleKey);
+      if (token != null) {
+        emit(token);
+      } else {
+        emit(null);
+      }
+    }catch (_){
+      await _secureStorage.deleteAll();
       emit(null);
     }
   }

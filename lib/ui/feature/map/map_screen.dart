@@ -123,12 +123,16 @@ class MapScreen extends StatelessWidget {
                                               ),
                                             ),
                                           ),
+
                                         if (data.event != null)
                                           Marker(
                                             point: data.event!.location,
                                             child: InkWell(
-                                              onTap: (){
-                                                CustomDialog().showEventBarcode(context, data.event!);
+                                              onTap: () {
+                                                CustomDialog().showEventBarcode(
+                                                  context,
+                                                  data.event!,
+                                                );
                                               },
                                               child: Container(
                                                 decoration: BoxDecoration(
@@ -146,10 +150,11 @@ class MapScreen extends StatelessWidget {
                                                   child: SvgPicture.asset(
                                                     Assets.iconConcertMarker,
                                                     width: 20,
-                                                    colorFilter: ColorFilter.mode(
-                                                      Colors.white,
-                                                      BlendMode.srcIn,
-                                                    ),
+                                                    colorFilter:
+                                                        ColorFilter.mode(
+                                                          Colors.white,
+                                                          BlendMode.srcIn,
+                                                        ),
                                                   ),
                                                 ),
                                               ),
@@ -237,9 +242,9 @@ class MapScreen extends StatelessWidget {
                         // ),
                         AnimatedPositioned(
                           duration: const Duration(seconds: 1),
-                            curve: Curves.easeInOut,
-                            right: 24,
-                            bottom: data.isShowOptions ? 96 : -120,
+                          curve: Curves.easeInOut,
+                          right: 24,
+                          bottom: data.isShowOptions ? 96 : -120,
                           child: InkWell(
                             onTap: () {
                               viewModel.navigateToGoogleMaps(
@@ -247,17 +252,20 @@ class MapScreen extends StatelessWidget {
                                 data.event!.location.longitude,
                               );
                             },
-                            child: Container(
+                            child: AnimatedContainer(
+                              duration: Duration(milliseconds: 300),
                               width: 64,
                               height: 64,
                               decoration: BoxDecoration(
                                 shape: BoxShape.circle,
-                                color: MyColors.primary
+                                color: data.isAutoFollow
+                                    ? MyColors.pink
+                                    : MyColors.primary,
                               ),
                               child: Padding(
                                 padding: const EdgeInsets.all(6.0),
                                 child: SvgPicture.asset(
-                                  Assets.iconDirection,
+                                   Assets.iconDirection,
                                   colorFilter: ColorFilter.mode(
                                     Colors.white,
                                     BlendMode.srcIn,

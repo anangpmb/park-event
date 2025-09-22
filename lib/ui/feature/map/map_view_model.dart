@@ -29,8 +29,6 @@ class MapViewModel extends BaseCubit<MapState> {
   MapController mapController = MapController();
   StreamSubscription<Position>? _positionSub;
   StreamSubscription<CompassEvent>? _compassSub;
-  double _bearing = 0; // degrees
-  bool _autoFollow = false;
 
   // Call when screen becomes visible
   Future<void> onAppear() async {
@@ -56,6 +54,8 @@ class MapViewModel extends BaseCubit<MapState> {
     isLoading: true,
     routeInfo: '',
     isShowOptions: true,
+    isAutoFollow: false,
+    bearing: 0,
   );
   final NavigationService _navigationService = NavigationService();
 
@@ -97,22 +97,25 @@ class MapViewModel extends BaseCubit<MapState> {
     );
 
     _positionSub?.cancel();
-    _positionSub = Geolocator.getPositionStream(locationSettings: settings).listen((
-      pos,
-    ) {
-      LatLng position = LatLng(pos.latitude, pos.longitude);
-      // if (_autoFollow && uiState.userLocation != null) {
-      //   mapController.move(uiState.userLocation!, 17); // keep camera on user
-      // }
-      _handleNewPosition(position);
-    });
+    _positionSub = Geolocator.getPositionStream(locationSettings: settings)
+        .listen((pos) {
+          LatLng position = LatLng(pos.latitude, pos.longitude);
+          if (uiState.isAutoFollow && uiState.userLocation != null) {
+            mapController.move(
+              uiState.userLocation!,
+              22,
+            ); // keep camera on user
+          }
+          _handleNewPosition(position);
+        });
 
-    // _compassSub = FlutterCompass.events!.listen((e) {
-    //   _bearing = e.heading ?? 0;
-    //   if (_autoFollow) {
-    //     mapController.rotate(-_bearing * (3.1415926535 / 180.0)); // radians, negative to align
-    //   }
-    // });
+    _compassSub = FlutterCompass.events!.listen((e) {
+      uiState = uiState.copyWith(bearing: e.heading ?? 0);
+      if (uiState.isAutoFollow) {
+        // mapController.rotate(-_bearing * (3.1415926535 / 180.0)); // radians, negative to align
+        mapController.rotate(-uiState.bearing); // radians, negative to align
+      }
+    });
 
     if (uiState.userLocation != null) {
       _handleNewPosition(uiState.userLocation!);
@@ -284,22 +287,36 @@ class MapViewModel extends BaseCubit<MapState> {
   }
 
   Future<void> navigateToGoogleMaps(double destLat, double destLng) async {
-    final Uri googleMapsUrl = Uri.parse(
-      'google.navigation:q=$destLat,$destLng&mode=d',
-    );
-
-    if (await canLaunchUrl(googleMapsUrl)) {
-      await launchUrl(googleMapsUrl, mode: LaunchMode.externalApplication);
+    if (!uiState.isAutoFollow) {
+      uiState = uiState.copyWith(isAutoFollow: true);
+      emitSuccess(uiState);
+      if (uiState.userLocation != null) {
+        mapController.move(uiState.userLocation!, 22);
+      }
     } else {
-      final Uri googleUrl = Uri.parse(
-        'https://www.google.com/maps/search/?api=1&query=$destLat,$destLng',
-      );
-      if (await canLaunchUrl(googleUrl)) {
-        await launchUrl(googleUrl, mode: LaunchMode.externalApplication);
-      } else {
-        throw 'Could not launch $googleUrl';
+      uiState = uiState.copyWith(isAutoFollow: false);
+      emitSuccess(uiState);
+      if (uiState.userLocation != null && uiState.event != null) {
+        mapController.moveAndRotate(uiState.userLocation!, 14, 0);
+        // mapController.fitCamera(CameraFit.coordinates(coordinates: [uiState.userLocation!, uiState.event!.location]));
       }
     }
+    // final Uri googleMapsUrl = Uri.parse(
+    //   'google.navigation:q=$destLat,$destLng&mode=d',
+    // );
+    //
+    // if (await canLaunchUrl(googleMapsUrl)) {
+    //   await launchUrl(googleMapsUrl, mode: LaunchMode.externalApplication);
+    // } else {
+    //   final Uri googleUrl = Uri.parse(
+    //     'https://www.google.com/maps/search/?api=1&query=$destLat,$destLng',
+    //   );
+    //   if (await canLaunchUrl(googleUrl)) {
+    //     await launchUrl(googleUrl, mode: LaunchMode.externalApplication);
+    //   } else {
+    //     throw 'Could not launch $googleUrl';
+    //   }
+    // }
   }
 
   @override

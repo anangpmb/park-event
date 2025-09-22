@@ -19,7 +19,11 @@ class HomeScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     final List<Widget> _screens = [
       EventScreen(),
-      MapScreen(),
+      BlocProvider<MapViewModel>(
+        lazy: true,
+        create: (context) => MapViewModel(),
+        child: MapScreen(),
+      ),
       ProfileMenuScreen(),
     ];
 
@@ -30,7 +34,6 @@ class HomeScreen extends StatelessWidget {
         if (state is BaseSuccess) {
           final successState = state as BaseSuccess<HomeState>;
           return Scaffold(
-
             body: Stack(
               fit: StackFit.expand,
               children: [
